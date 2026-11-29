@@ -12,7 +12,7 @@
   font-size: var(--font-size-title);
 }
 
-/* Form: footer sits at the bottom of the page */
+/* Form */
 .add-task-page .task-form {
   display: flex;
   flex: 1;
@@ -50,6 +50,7 @@
 
 /* Inputs */
 .form-input {
+  box-sizing: border-box;
   width: 100%;
   padding: 12px var(--space-s);
   background-color: var(--color-surface);
@@ -99,24 +100,25 @@
 /* Priority */
 .prio-group {
   display: flex;
-  gap: var(--space-xs);
-}
-
-.prio-button,
-.button-primary,
-.button-secondary {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  width: 100%;
+  min-width: 0;
   gap: var(--space-xs);
 }
 
 .prio-button {
-  flex: 1;
-  padding: var(--space-s);
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  box-sizing: border-box;
+  gap: 4px;
+  padding: var(--space-s) 6px;
+  font-size: clamp(0.8125rem, 3.6vw, 1rem);
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-input);
+  white-space: nowrap;
 }
 
 .prio-button:hover {
@@ -124,7 +126,8 @@
 }
 
 .prio-button img {
-  width: 20px;
+  width: clamp(12px, 3.4vw, 20px);
+  flex-shrink: 0;
 }
 
 .prio-button.active {
@@ -238,7 +241,6 @@
   background-color: var(--color-progress-background);
 }
 
-/* Icons show on focus or while text is in the field (Safari does not focus buttons on click) */
 .subtask-input-wrap:focus-within .subtask-icon-button,
 .subtask-input-wrap .form-input:not(:placeholder-shown) ~ .subtask-icon-button {
   display: flex;
@@ -292,6 +294,10 @@
   padding-top: var(--space-xl);
 }
 
+.required-note {
+  margin: 0;
+}
+
 .task-form-buttons {
   display: flex;
   gap: var(--space-s);
@@ -299,10 +305,17 @@
 
 .button-primary,
 .button-secondary {
-  padding: 12px var(--space-m);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 56px;
+  gap: 4px;
+  padding: var(--space-s);
   font-size: var(--font-size-button);
   font-weight: var(--font-weight-bold);
   border-radius: var(--radius-input);
+  box-sizing: border-box;
+  white-space: nowrap;
 }
 
 .button-primary img,
@@ -330,29 +343,104 @@
   color: var(--color-accent);
 }
 
-/* Toast */
 .toast {
   position: fixed;
-  right: var(--space-m);
-  bottom: var(--space-xxl);
+  top: 50%;
+  left: calc(50% + var(--sidebar-width) / 2);
   z-index: 200;
-  padding: var(--space-s) var(--space-m);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-s);
+  width: 326px;
+  max-width: calc(100% - 2 * var(--space-s));
+  height: 74px;
   background-color: var(--color-main);
   color: var(--color-text-light);
-  border-radius: var(--radius-input);
+  font-size: var(--font-size-input);
+  font-weight: var(--font-weight-regular);
+  line-height: 1.2;
+  border-radius: var(--radius-menu);
   box-shadow: var(--shadow-button);
+  transform: translate(-50%, -50%);
+  animation: toast-in 300ms ease-out;
 }
-
-@media (max-width: 1200px) {
+.toast img {
+  width: 32px;
+  height: 32px;
+}
+@keyframes toast-in-mobile {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 40px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+/* Tablet */
+@media (max-width: 1030px) and (min-width: 801px) {
   .add-task-page {
     padding: var(--space-xl) var(--space-l);
+  }
+
+  .task-form-columns {
+    gap: var(--space-m);
+  }
+
+  .task-form-left,
+  .task-form-right {
+    gap: var(--space-s);
+  }
+
+  .prio-group {
+    gap: 4px;
+  }
+
+  .prio-button {
+    gap: 3px;
+    padding: var(--space-s) 4px;
+    font-size: 13px;
+  }
+
+  .prio-button img {
+    width: 14px;
+  }
+
+  .task-form-footer {
+    justify-content: space-between;
+    gap: var(--space-s);
+    padding-top: var(--space-l);
+  }
+
+  .required-note {
+    font-size: 14px;
+  }
+
+  .task-form-buttons {
+    gap: 6px;
+  }
+
+  .button-primary,
+  .button-secondary {
+    height: 48px;
+    padding: 8px 12px;
+    font-size: 14px;
+  }
+
+  .button-primary img,
+  .button-secondary img {
+    width: 20px;
+    height: 20px;
   }
 }
 
 @media (max-width: 800px) {
-  .add-task-page {
+  /* .app main (layout.css) setzt padding-bottom: 80px, daher höhere Spezifität */
+  .app .add-task-page {
     min-height: calc(100vh - 80px);
-    padding: var(--space-m) var(--space-s);
+    padding: var(--space-m) var(--space-s) calc(160px + var(--space-m));
   }
 
   .add-task-title {
@@ -363,20 +451,71 @@
     flex-direction: column;
   }
 
+  .task-form-left,
+  .task-form-right {
+    gap: var(--space-s);
+  }
+
   .task-form-divider {
     display: none;
   }
 
+  .field-error:empty {
+    display: none;
+  }
+
   .task-form-footer {
-    flex-direction: column;
-    align-items: flex-end;
+    justify-content: flex-start;
+    margin-top: var(--space-m);
+    padding-top: 0;
   }
 
-  .required-note {
-    align-self: flex-start;
+  .task-form-buttons {
+    position: fixed;
+    right: 0;
+    bottom: 80px;
+    left: 0;
+    z-index: 9;
+    justify-content: flex-end;
+    gap: var(--space-l);
+    height: 80px;
+    padding: 12px var(--space-s);
+    background-color: var(--color-background);
   }
 
+  .button-secondary {
+    width: 110px;
+  }
+
+  .button-primary {
+    width: 183px;
+  }
   .toast {
-    bottom: 100px;
+    left: 50%;
+  }
+}
+
+@media (max-width: 400px) {
+  .task-form-buttons {
+    gap: var(--space-s);
+  }
+
+  .button-secondary,
+  .button-primary {
+    flex: 1 1 auto;
+    width: auto;
+  }
+}
+
+@media (max-width: 360px) {
+  .task-form-buttons {
+    gap: var(--space-xs);
+    padding: 12px var(--space-xs);
+  }
+
+  .button-secondary,
+  .button-primary {
+    padding: var(--space-xs) 12px;
+    font-size: var(--font-size-input);
   }
 }

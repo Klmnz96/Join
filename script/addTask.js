@@ -439,15 +439,16 @@ function clearTaskForm() {
   renderAssignedList();
   renderAssignedAvatars();
 }
-
 /**
- * Shows a short message at the bottom of the screen.
+ * Shows a short message with the board icon at the bottom of the screen.
  * @param {string} text - Message text.
  */
 function showToast(text) {
   let toast = document.createElement("div");
   toast.className = "toast";
-  toast.textContent = text;
+  toast.innerHTML = `<span>${escapeHtml(text)}</span>
+    <img src="../../assets/icons/menuBoardActive.svg" alt="">`;
   document.body.appendChild(toast);
+  setTimeout(() => toast.classList.add("hide"), 1700);
   setTimeout(() => toast.remove(), 2000);
 }

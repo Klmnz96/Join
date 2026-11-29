@@ -315,3 +315,7 @@
     display: block;
   }
 }
+
+.nav-link span {
+  white-space: nowrap;
+}
