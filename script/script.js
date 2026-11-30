@@ -91,3 +91,18 @@ function logout() {
 
 applySavedTheme();
 document.addEventListener("click", closeUserMenuOnOutsideClick);
+
+/**
+ * Escapes special HTML characters, so text from the database is shown as text
+ * and never runs as HTML or JavaScript (protection against XSS).
+ * @param {string} text - Text from the database.
+ * @returns {string} Safe text for use in templates.
+ */
+function escapeHtml(text) {
+  return String(text ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
+}
