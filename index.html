@@ -115,7 +115,7 @@
       <div class="header_start_content">
         <p class="header_start_text">Not a Join user?</p>
         <button
-          class="header_signUp_button"
+          class="auth_button sign_up_button"
           onclick="location.href = 'src/htmls/signUpPage.html'">
           Sign Up
         </button>
@@ -123,9 +123,37 @@
     </header>
     <main class="start_content">
       <div class="card_layout log_in_card">
-        <h1 class="card_layout_title">Log In</h1>
-        <hr class="card_layout_separator" />
+        <div class="card_title_container">
+          <h1 class="card_title">Log In</h1>
+          <hr class="card_separator"/>
+        </div>
+        <form class="log_in_form">
+          <input
+            class="log_in_input input email"
+            type="text"
+            id="email"
+            placeholder="Email"
+            name="email"
+            aria-label="Email"
+          />
+          <input
+            class="log_in_input input password"
+            type="password"
+            id="password"
+            placeholder="Password"
+            name="password"
+            aria-label="Password"
+            required
+          />
+        </form>
+        <div class="log_in_button_container">
+          <button class="auth_button log_in_button"> Log In </button>
+          <button class="guest_log_in_button"> Guest Log In </button>
       </div>
     </main>
+    <footer class="footer_start_screen">
+      <a href="src/htmls/privacyPolicy.html" class="footer_link">Privacy Policy</a>
+      <a href="src/htmls/legalNotice.html" class="footer_link">Legal Notice</a>
+    </footer>
   </body>
 </html>
