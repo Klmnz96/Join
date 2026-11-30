@@ -1,0 +1,242 @@
+const COLUMNS = ["toDo", "inProgress", "awaitFeedback", "done"];
+const COLUMN_NAMES = {
+  toDo: "To do",
+  inProgress: "In progress",
+  awaitFeedback: "Await feedback",
+  done: "Done",
+};
+const PRIO_ICONS = {
+  urgent: "prioUrgent.svg",
+  medium: "prioMedium.svg",
+  low: "prioLow.svg",
+};
+const PRIO_LABELS = {
+  urgent: "Urgent",
+  medium: "Medium",
+  low: "Low",
+};
+
+let tasks = {};
+let contacts = {};
+
+/**
+ * Loads tasks and contacts from Firebase and renders the board.
+ */
+async function initBoard() {
+  tasks = (await loadData("tasks")) || {};
+  contacts = (await loadData("contacts")) || {};
+  renderBoard();
+}
+
+/**
+ * Renders all four columns of the board.
+ */
+function renderBoard() {
+  for (let status of COLUMNS) {
+    renderColumn(status);
+  }
+}
+
+/**
+ * Renders all tasks with the given status into their column.
+ * Shows a message if the column is empty.
+ * @param {string} status - Column id, e.g. "toDo".
+ */
+function renderColumn(status) {
+  let column = document.getElementById(status);
+  let html = "";
+  for (let [id, task] of Object.entries(tasks)) {
+    if (task.status === status) html += getTaskCardHtml(id, task);
+  }
+  column.innerHTML = html || getEmptyColumnTemplate(COLUMN_NAMES[status]);
+}
+
+/**
+ * Collects all values a task card needs and returns its HTML.
+ * @param {string} id - Firebase id of the task.
+ * @param {Object} task - The task data.
+ * @returns {string} HTML of the card.
+ */
+function getTaskCardHtml(id, task) {
+  let labelClass = getLabelClass(task.category);
+  let progressHtml = getSubtaskProgressHtml(task.subtasks);
+  let avatarsHtml = getAvatarsHtml(task.assignedTo);
+  let prioIcon = PRIO_ICONS[task.prio] || PRIO_ICONS.medium;
+  return getTaskCardTemplate(
+    id,
+    task,
+    labelClass,
+    progressHtml,
+    avatarsHtml,
+    prioIcon,
+  );
+}
+
+/**
+ * Returns the CSS class for the category label.
+ * @param {string} category - "User Story" or "Technical Task".
+ * @returns {string} CSS class name.
+ */
+function getLabelClass(category) {
+  return category === "User Story"
+    ? "task-label--user-story"
+    : "task-label--technical";
+}
+
+/**
+ * Returns the progress bar HTML, or "" if the task has no subtasks.
+ * @param {Object} subtasks - Subtasks of the task, e.g. { subtask1: {...} }.
+ * @returns {string} HTML of the progress bar or "".
+ */
+function getSubtaskProgressHtml(subtasks) {
+  let list = Object.values(subtasks || {});
+  if (list.length === 0) return "";
+  let done = list.filter((subtask) => subtask.done).length;
+  let percent = (done / list.length) * 100;
+  return getProgressTemplate(done, list.length, percent);
+}
+
+/**
+ * Returns the contact objects of all assigned contacts.
+ * Ids of deleted contacts are skipped.
+ * @param {Object} assignedTo - Contact ids, e.g. { "-P7JQ...": true }.
+ * @returns {Object[]} List of contacts.
+ */
+function getAssignedContacts(assignedTo) {
+  return Object.keys(assignedTo || {})
+    .map((contactId) => contacts[contactId])
+    .filter((contact) => contact);
+}
+
+/**
+ * Returns the avatars of all assigned contacts for a task card.
+ * @param {Object} assignedTo - Contact ids, e.g. { "-P7JQ...": true }.
+ * @returns {string} HTML of all avatars.
+ */
+function getAvatarsHtml(assignedTo) {
+  let html = "";
+  for (let contact of getAssignedContacts(assignedTo)) {
+    html += getAvatarTemplate(getInitials(contact.name), contact.color);
+  }
+  return html;
+}
+
+/**
+ * Returns the initials of a name, e.g. "Anna Becker" -> "AB".
+ * @param {string} name - Full name of the contact.
+ * @returns {string} One or two capital letters.
+ */
+function getInitials(name) {
+  let parts = name.trim().split(" ");
+  let first = parts[0][0];
+  let last = parts.length > 1 ? parts[parts.length - 1][0] : "";
+  return (first + last).toUpperCase();
+}
+
+/**
+ * Opens the detail overlay for a task.
+ * @param {string} id - Firebase id of the task.
+ */
+function openTaskDetail(id) {
+  let dialog = document.getElementById("taskDialog");
+  dialog.innerHTML = getTaskDetailHtml(id, tasks[id]);
+  dialog.showModal();
+}
+
+/**
+ * Closes the task detail overlay.
+ */
+function closeTaskDetail() {
+  document.getElementById("taskDialog").close();
+}
+
+/**
+ * Opens the task detail when Enter is pressed on a focused card.
+ * @param {KeyboardEvent} event - The keydown event.
+ * @param {string} id - Firebase id of the task.
+ */
+function handleCardKeydown(event, id) {
+  if (event.key === "Enter") {
+    event.preventDefault();
+    openTaskDetail(id);
+  }
+}
+
+/**
+ * Collects all values the detail overlay needs and returns its HTML.
+ * @param {string} id - Firebase id of the task.
+ * @param {Object} task - The task data.
+ * @returns {string} HTML of the overlay content.
+ */
+function getTaskDetailHtml(id, task) {
+  let view = {
+    labelClass: getLabelClass(task.category),
+    dueDate: formatDate(task.dueDate),
+    prioLabel: PRIO_LABELS[task.prio] || PRIO_LABELS.medium,
+    prioIcon: PRIO_ICONS[task.prio] || PRIO_ICONS.medium,
+    peopleHtml: getDetailPeopleHtml(task.assignedTo),
+    subtasksHtml: getDetailSubtasksHtml(id, task.subtasks),
+  };
+  return getTaskDetailTemplate(id, task, view);
+}
+
+/**
+ * Turns "2026-12-10" into "10/12/2026".
+ * @param {string} dateString - Date in the format YYYY-MM-DD.
+ * @returns {string} Date in the format DD/MM/YYYY.
+ */
+function formatDate(dateString) {
+  let [year, month, day] = dateString.split("-");
+  return `${day}/${month}/${year}`;
+}
+
+/**
+ * Returns the list of assigned people for the detail overlay.
+ * @param {Object} assignedTo - Contact ids, e.g. { "-P7JQ...": true }.
+ * @returns {string} HTML of all people.
+ */
+function getDetailPeopleHtml(assignedTo) {
+  let html = "";
+  for (let contact of getAssignedContacts(assignedTo)) {
+    html += getDetailPersonTemplate(getInitials(contact.name), contact);
+  }
+  return html || getDetailEmptyTemplate("No one assigned");
+}
+
+/**
+ * Returns the list of subtasks with checkboxes for the detail overlay.
+ * @param {string} taskId - Firebase id of the task.
+ * @param {Object} subtasks - Subtasks of the task.
+ * @returns {string} HTML of all subtasks.
+ */
+function getDetailSubtasksHtml(taskId, subtasks) {
+  let html = "";
+  for (let [subtaskId, subtask] of Object.entries(subtasks || {})) {
+    let checked = subtask.done ? "checked" : "";
+    html += getDetailSubtaskTemplate(taskId, subtaskId, subtask.title, checked);
+  }
+  return html || getDetailEmptyTemplate("No subtasks");
+}
+
+/**
+ * Checks or unchecks a subtask, saves it in Firebase and updates the board.
+ * @param {string} taskId - Firebase id of the task.
+ * @param {string} subtaskId - Id of the subtask.
+ */
+async function toggleSubtask(taskId, subtaskId) {
+  let subtask = tasks[taskId].subtasks[subtaskId];
+  subtask.done = !subtask.done;
+  await putData(`tasks/${taskId}/subtasks/${subtaskId}/done`, subtask.done);
+  renderBoard();
+}
+
+/**
+ * Deletes a task in Firebase, closes the overlay and updates the board.
+ * @param {string} id - Firebase id of the task.
+ */
+async function deleteTask(id) {
+  await deleteData("tasks/" + id);
+  delete tasks[id];
+  closeTaskDetail();
+  renderBoard();
+}

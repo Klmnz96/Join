@@ -1,6 +1,6 @@
 body {
-    max-width: 1440px;
-    margin: 0 auto;
+  max-width: 1440px;
+  margin: 0 auto;
 }
 
 .header_start_screen {
@@ -32,10 +32,114 @@ body {
   color: var(--color-text);
 }
 
-.header_signUp_button {
-    width: 90px;
-    height: 50px;
-    border-radius: 10px;
-    background-color: var(--color-main);
-    color: var(--color-text-light);
+.auth_button {
+  font-weight: var(--font-weight-bold);
+  border-radius: 10px;
+  background-color: var(--color-main);
+  color: var(--color-text-light);
+}
+.sign_up_button {
+  width: 90px;
+  height: 50px;
+}
+
+.start_content {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px 0;
+}
+
+.card_layout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-dialog);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-card);
+  gap: var(--space-l);
+}
+
+.log_in_card {
+  width: clamp(396px, calc(75.294vw + 73.741px), 650px);
+  height: 450px;
+}
+
+.card_title_container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-s);
+}
+
+.card_title {
+  font-size: var(--font-size-title);
+  font-weight: var(--font-weight-bold);
+}
+
+.card_separator {
+  width: 150px;
+  height: 4px;
+  border-radius: 3px;
+  border: none;
+  background-color: var(--color-accent);
+}
+
+.log_in_form {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.log_in_input {
+  width: 422px;
+  height: 48px;
+  padding: 0 16px;
+  border-radius: 10px;
+  border: 1px solid #686868;
+  font-size: var(--font-size-input);
+}
+
+.log_in_button_container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-l);
+}
+
+.log_in_button {
+  width: 110px;
+  height: 50px;
+  font-size: var(--font-size-button);
+}
+
+.guest_log_in_button{
+  width: 170px;
+  height: 50px;
+  font-size: var(--font-size-button);
+  font-weight: var(--font-weight-bold);
+  border-radius: 10px;
+  border: 1px solid var(--color-main);
+  background-color: var(--color-surface);
+}
+
+.footer_start_screen {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 38px;
+  gap: 16px;
+}
+
+.footer_link {
+  color: var(--color-text-muted);
+}
+
+@media (max-width: 428px) {
+  .log_in_card {
+    width: clamp(288px, calc(100vw - 32px), 396px);
+  }
 }
