@@ -88,7 +88,7 @@ function createContactCard(contact) {
 function createContactGroup(letter, contacts) {
   const group = document.createElement("section");
   group.className = "contact-group";
-  group.append(createTextElement("h2", letter), ...contacts.map(createContactCard));
+  group.append(createTextElement("h2", letter), createTextElement("hr"), ...contacts.map(createContactCard));
   return group;
 }
 

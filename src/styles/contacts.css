@@ -91,7 +91,13 @@
 }
 
 
-
+.contact-card {
+  display: flex;
+  flex-direction: row;
+  gap: var(--space-m);
+  padding: var(--space-s);
+  cursor: pointer;
+}
 
 
 
