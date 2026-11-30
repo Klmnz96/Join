@@ -106,3 +106,20 @@ function escapeHtml(text) {
     .replaceAll('"', "&quot;")
     .replaceAll("'", "&#39;");
 }
+
+/**
+ * Closes a dialog when the user clicks on the dark backdrop outside of it.
+ * Clicks inside the dialog and keyboard clicks are ignored.
+ * @param {MouseEvent} event - The click event on the dialog.
+ */
+function closeDialogOnBackdropClick(event) {
+  let dialog = event.currentTarget;
+  if (event.target !== dialog) return;
+  let rect = dialog.getBoundingClientRect();
+  let isOutside =
+    event.clientX < rect.left ||
+    event.clientX > rect.right ||
+    event.clientY < rect.top ||
+    event.clientY > rect.bottom;
+  if (isOutside) dialog.close();
+}
