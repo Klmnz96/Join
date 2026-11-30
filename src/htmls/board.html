@@ -17,9 +17,17 @@
     <link rel="stylesheet" href="../styles/boardDialog.css" />
     <script src="../../script/api.js"></script>
     <script src="../../script/script.js"></script>
+    <script src="../../script/boardTemplates.js"></script>
+    <script src="../../script/board.js"></script>
   </head>
 
-  <body class="app" onload="initLayout()">
+  <body
+    class="app"
+    onload="
+      initLayout();
+      initBoard();
+    "
+  >
     <!-- Sidebar and header come from the shared templates (built by the team) -->
     <div
       id="sidebarContainer"
@@ -76,10 +84,7 @@
               aria-label="Add task to To do"
             ></button>
           </div>
-          <div id="toDo" class="column-list">
-            <!-- Example, replaced by renderColumn('toDo') later -->
-            <div class="column-empty">No tasks To do</div>
-          </div>
+          <div id="toDo" class="column-list"></div>
         </section>
 
         <section class="board-column" aria-labelledby="inProgressTitle">
@@ -91,44 +96,7 @@
               aria-label="Add task to In progress"
             ></button>
           </div>
-          <div id="inProgress" class="column-list">
-            <!-- Example card for styling, moved to boardTemplates.js later -->
-            <article class="task-card" draggable="true" tabindex="0">
-              <span class="task-label task-label--user-story">User Story</span>
-              <div class="task-card-text">
-                <h3 class="task-card-title">
-                  Kochwelt Page &amp; Recipe Recommender
-                </h3>
-                <p class="task-card-description">
-                  Build start page with recipe recommendation and a weekly plan.
-                </p>
-              </div>
-              <div class="task-progress">
-                <div class="progress-bar">
-                  <div class="progress-fill" style="width: 50%"></div>
-                </div>
-                <span class="progress-text">1/2 Subtasks</span>
-              </div>
-              <div class="task-card-footer">
-                <div class="avatar-group">
-                  <span class="avatar" style="background-color: var(--avatar-1)"
-                    >AM</span
-                  >
-                  <span class="avatar" style="background-color: var(--avatar-6)"
-                    >EM</span
-                  >
-                  <span class="avatar" style="background-color: var(--avatar-4)"
-                    >MB</span
-                  >
-                </div>
-                <img
-                  class="task-prio"
-                  src="../../assets/icons/prioMedium.svg"
-                  alt="Priority medium"
-                />
-              </div>
-            </article>
-          </div>
+          <div id="inProgress" class="column-list"></div>
         </section>
 
         <section class="board-column" aria-labelledby="awaitFeedbackTitle">
