@@ -1,0 +1,141 @@
+{
+  "contacts": {
+    "-P7JQTJsSd_aSnYPYHC6": {
+      "email": "anna.becker@example.com",
+      "name": "Anna Becker",
+      "phone": "+49 151 1000001",
+      "color": "#ff7a00"
+    },
+    "-P7JQTNrMof-u0_ldWIJ": {
+      "email": "ben.schulz@example.com",
+      "name": "Ben Schulz",
+      "phone": "+49 151 1000002",
+      "color": "#ff5eb3"
+    },
+    "-P7JQTRvpXytB9DUmqHS": {
+      "email": "clara.wagner@example.com",
+      "name": "Clara Wagner",
+      "phone": "+49 151 1000003",
+      "color": "#6e52ff"
+    },
+    "-P7JQTViTz5kIpFTbzPm": {
+      "email": "david.hoffmann@example.com",
+      "name": "David Hoffmann",
+      "phone": "+49 151 1000004",
+      "color": "#9327ff"
+    },
+    "-P7JQT_cdNdJ0ynamNf3": {
+      "email": "emma.fischer@example.com",
+      "name": "Emma Fischer",
+      "phone": "+49 151 1000005",
+      "color": "#00bee8"
+    },
+    "-P7JQTd9qONMG8HL67kE": {
+      "email": "felix.weber@example.com",
+      "name": "Felix Weber",
+      "phone": "+49 151 1000006",
+      "color": "#1fd7c1"
+    },
+    "-P7JQTgwGSmuGfGI_Ze5": {
+      "email": "greta.meyer@example.com",
+      "name": "Greta Meyer",
+      "phone": "+49 151 1000007",
+      "color": "#ff745e"
+    },
+    "-P7JQTmysCHr-aq3W1m3": {
+      "email": "hannah.koch@example.com",
+      "name": "Hannah Koch",
+      "phone": "+49 151 1000008",
+      "color": "#ffa35e"
+    },
+    "-P7JQTtSKkOoowJy2EZF": {
+      "email": "jonas.richter@example.com",
+      "name": "Jonas Richter",
+      "phone": "+49 151 1000009",
+      "color": "#fc71ff"
+    },
+    "-P7JQU-ulYSwbIzxL3Li": {
+      "email": "lena.wolf@example.com",
+      "name": "Lena Wolf",
+      "phone": "+49 151 1000010",
+      "color": "#ffc701"
+    }
+  },
+  "tasks": {
+    "task1": {
+      "title": "Kochwelt Page & Recipe Recommender",
+      "description": "Build start page with recipe recommendation.",
+      "category": "User Story",
+      "status": "inProgress",
+      "dueDate": "2026-12-10",
+      "prio": "medium",
+      "assignedTo": {
+        "-P7JQTJsSd_aSnYPYHC6": true,
+        "-P7JQTRvpXytB9DUmqHS": true
+      },
+      "subtasks": {
+        "subtask1": {
+          "title": "Implement Recipe Recommendation",
+          "done": true
+        },
+        "subtask2": { "title": "Start Page Layout", "done": false }
+      }
+    },
+    "task2": {
+      "title": "HTML Base Template Creation",
+      "description": "Create reusable HTML base templates.",
+      "category": "Technical Task",
+      "status": "awaitFeedback",
+      "dueDate": "2026-12-15",
+      "prio": "low",
+      "assignedTo": {
+        "-P7JQTViTz5kIpFTbzPm": true,
+        "-P7JQT_cdNdJ0ynamNf3": true,
+        "-P7JQTd9qONMG8HL67kE": true
+      }
+    },
+    "task3": {
+      "title": "Daily Kochwelt Recipe",
+      "description": "Implement daily recipe and portion calculator.",
+      "category": "User Story",
+      "status": "awaitFeedback",
+      "dueDate": "2026-12-20",
+      "prio": "medium",
+      "assignedTo": {
+        "-P7JQTgwGSmuGfGI_Ze5": true
+      }
+    },
+    "task4": {
+      "title": "CSS Architecture Planning",
+      "description": "Define CSS naming conventions and structure.",
+      "category": "Technical Task",
+      "status": "done",
+      "dueDate": "2026-12-05",
+      "prio": "urgent",
+      "assignedTo": {
+        "-P7JQTmysCHr-aq3W1m3": true,
+        "-P7JQTtSKkOoowJy2EZF": true
+      },
+      "subtasks": {
+        "subtask1": { "title": "Establish CSS Methodology", "done": true },
+        "subtask2": { "title": "Setup Base Styles", "done": true }
+      }
+    },
+    "task5": {
+      "title": "Contact Form & Imprint",
+      "description": "Create a contact form and imprint page.",
+      "category": "User Story",
+      "status": "toDo",
+      "dueDate": "2026-12-08",
+      "prio": "urgent",
+      "assignedTo": {
+        "-P7JQU-ulYSwbIzxL3Li": true,
+        "-P7JQTNrMof-u0_ldWIJ": true
+      },
+      "subtasks": {
+        "subtask1": { "title": "Design form layout", "done": false },
+        "subtask2": { "title": "Add form validation", "done": false }
+      }
+    }
+  }
+}
