@@ -280,6 +280,7 @@
     justify-content: space-around;
     height: 100%;
     margin-top: 0;
+    gap: 0;
   }
 
   .nav-link {
@@ -290,6 +291,12 @@
     height: 100%;
     padding: 0;
     border-radius: var(--radius-menu);
+    min-width: 0;
+    text-align: center;
+  }
+
+  .nav-link span {
+    white-space: nowrap;
   }
 
   .header {
