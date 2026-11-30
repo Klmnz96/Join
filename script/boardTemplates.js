@@ -17,7 +17,7 @@ function getTaskCardTemplate(
   prioIcon,
 ) {
   return `
-    <article class="task-card" draggable="true" tabindex="0" data-id="${id}">
+    <article class="task-card" draggable="true" tabindex="0" role="button" data-id="${id}" onclick="openTaskDetail('${id}')" onkeydown="handleCardKeydown(event, '${id}')">
     <span class="task-label ${labelClass}">${escapeHtml(task.category)}</span>
     <div class="task-card-text">
     <h3 class="task-card-title">${escapeHtml(task.title)}</h3>
@@ -67,4 +67,89 @@ function getAvatarTemplate(initials, color) {
  */
 function getEmptyColumnTemplate(columnName) {
   return `<div class="column-empty">No tasks ${columnName}</div>`;
+}
+
+/**
+ * Returns the HTML for the task detail overlay.
+ * @param {string} id - Firebase id of the task.
+ * @param {Object} task - The task data.
+ * @param {Object} view - Prepared values: labelClass, dueDate, prioLabel, prioIcon, peopleHtml, subtasksHtml.
+ * @returns {string} HTML of the overlay content.
+ */
+function getTaskDetailTemplate(id, task, view) {
+  return `
+    <div class="task-detail-head">
+      <span class="task-label ${view.labelClass}">${escapeHtml(task.category)}</span>
+      <button class="dialog-close" type="button" aria-label="Close task details" onclick="closeTaskDetail()">
+        <img class="icon-adapt" src="../../assets/icons/close.svg" alt="" />
+      </button>
+    </div>
+    <h2 id="taskDetailTitle" class="task-detail-title">${escapeHtml(task.title)}</h2>
+    <p class="task-detail-description">${escapeHtml(task.description)}</p>
+    <dl class="task-detail-info">
+      <dt>Due date:</dt>
+      <dd>${escapeHtml(view.dueDate)}</dd>
+      <dt>Priority:</dt>
+      <dd class="task-detail-prio">${view.prioLabel} <img src="../../assets/icons/${view.prioIcon}" alt="" /></dd>
+    </dl>
+    <div class="task-detail-section">
+      <h3 class="task-detail-subtitle">Assigned To:</h3>
+      <ul class="task-detail-people">${view.peopleHtml}</ul>
+    </div>
+    <div class="task-detail-section">
+      <h3 class="task-detail-subtitle">Subtasks</h3>
+      <ul class="task-detail-subtasks">${view.subtasksHtml}</ul>
+    </div>
+    <div class="task-detail-actions">
+      <button class="text-button" type="button" aria-label="Delete task" onclick="deleteTask('${id}')">
+        <img class="icon-adapt" src="../../assets/icons/delete.svg" alt="" />Delete
+      </button>
+      <span class="task-detail-divider"></span>
+      <button class="text-button" type="button" aria-label="Edit task">
+        <img class="icon-adapt" src="../../assets/icons/edit.svg" alt="" />Edit
+      </button>
+    </div>
+  `;
+}
+
+/**
+ * Returns the HTML for one assigned person in the detail overlay.
+ * @param {string} initials - Initials of the contact, e.g. "AB".
+ * @param {Object} contact - The contact data (name, color).
+ * @returns {string} HTML of the list item.
+ */
+function getDetailPersonTemplate(initials, contact) {
+  return `
+    <li>
+      <span class="avatar avatar--large" style="background-color: ${escapeHtml(contact.color)}">${escapeHtml(initials)}</span>${escapeHtml(contact.name)}
+    </li>
+  `;
+}
+
+/**
+ * Returns the HTML for one subtask with checkbox in the detail overlay.
+ * @param {string} taskId - Firebase id of the task.
+ * @param {string} subtaskId - Id of the subtask.
+ * @param {string} title - Title of the subtask.
+ * @param {string} checked - "checked" if the subtask is done, otherwise "".
+ * @returns {string} HTML of the list item.
+ */
+function getDetailSubtaskTemplate(taskId, subtaskId, title, checked) {
+  return `
+    <li>
+      <label class="subtask-check">
+        <input type="checkbox" ${checked} onchange="toggleSubtask('${taskId}', '${subtaskId}')" />
+        <span>${escapeHtml(title)}</span>
+      </label>
+    </li>
+  `;
+}
+
+/**
+ * Returns a list item with a short message, e.g. "No subtasks".
+ * @param {string} text - The message.
+ * @returns {string} HTML of the list item.
+ */
+function getDetailEmptyTemplate(text) {
+  return `<li>${text}</li>`;
 }
