@@ -81,11 +81,10 @@ function closeUserMenuOnOutsideClick(event) {
 }
 
 /**
- * Logs the user out and goes back to the login page.
- * The login feature can be extend this later (e.g. clear the saved user).
+ * Logs the user out: clears all session data (user, greeting) and goes back to the login page.
  */
 function logout() {
-  sessionStorage.removeItem("greetingShown");
+  sessionStorage.clear();
   window.location.href = "../../index.html";
 }
 
