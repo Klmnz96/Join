@@ -19,6 +19,7 @@ const PRIO_LABELS = {
 let tasks = {};
 let contacts = {};
 let currentDraggedId = null;
+let searchTerm = "";
 
 /**
  * Loads tasks and contacts from Firebase and renders the board.
@@ -30,12 +31,13 @@ async function initBoard() {
 }
 
 /**
- * Renders all four columns of the board.
+ * Renders all four columns and updates the search message.
  */
 function renderBoard() {
   for (let status of COLUMNS) {
     renderColumn(status);
   }
+  updateSearchMessage();
 }
 
 /**
@@ -47,7 +49,8 @@ function renderColumn(status) {
   let column = document.getElementById(status);
   let html = "";
   for (let [id, task] of Object.entries(tasks)) {
-    if (task.status === status) html += getTaskCardHtml(id, task);
+    if (task.status === status && matchesSearch(task))
+      html += getTaskCardHtml(id, task);
   }
   column.innerHTML = html || getEmptyColumnTemplate(COLUMN_NAMES[status]);
 }
@@ -288,4 +291,33 @@ async function moveTo(status) {
   task.status = status;
   renderBoard();
   await putData(`tasks/${currentDraggedId}/status`, task.status);
+}
+
+/**
+ * Reads the search field and renders the board with the filter.
+ */
+function searchTasks() {
+  let input = document.getElementById("searchInput");
+  searchTerm = input.value.trim().toLowerCase();
+  renderBoard();
+}
+
+/**
+ * Checks if a task matches the current search term (title or description).
+ * @param {Object} task - The task data.
+ * @returns {boolean} True if the task should be shown.
+ */
+function matchesSearch(task) {
+  if (!searchTerm) return true;
+  let text = `${task.title} ${task.description || ""}`.toLowerCase();
+  return text.includes(searchTerm);
+}
+
+/**
+ * Shows "No results found" only when a search finds no task.
+ */
+function updateSearchMessage() {
+  let hasResults = Object.values(tasks).some(matchesSearch);
+  document.getElementById("searchEmptyMessage").hidden =
+    hasResults || !searchTerm;
 }
