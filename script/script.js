@@ -107,6 +107,18 @@ function escapeHtml(text) {
 }
 
 /**
+ * Returns the initials of a name, e.g. "Anna Becker" -> "AB".
+ * @param {string} name - Full name of the contact.
+ * @returns {string} One or two capital letters.
+ */
+function getInitials(name) {
+  let parts = name.trim().split(" ");
+  let first = parts[0][0];
+  let last = parts.length > 1 ? parts[parts.length - 1][0] : "";
+  return (first + last).toUpperCase();
+}
+
+/**
  * Closes a dialog when the user clicks on the dark backdrop outside of it.
  * Clicks inside the dialog and keyboard clicks are ignored.
  * @param {MouseEvent} event - The click event on the dialog.

@@ -122,18 +122,6 @@ function getAvatarsHtml(assignedTo) {
 }
 
 /**
- * Returns the initials of a name, e.g. "Anna Becker" -> "AB".
- * @param {string} name - Full name of the contact.
- * @returns {string} One or two capital letters.
- */
-function getInitials(name) {
-  let parts = name.trim().split(" ");
-  let first = parts[0][0];
-  let last = parts.length > 1 ? parts[parts.length - 1][0] : "";
-  return (first + last).toUpperCase();
-}
-
-/**
  * Opens the detail overlay for a task.
  * @param {string} id - Firebase id of the task.
  */
