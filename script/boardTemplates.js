@@ -17,7 +17,7 @@ function getTaskCardTemplate(
   prioIcon,
 ) {
   return `
-    <article class="task-card" draggable="true" tabindex="0" role="button" data-id="${id}" onclick="openTaskDetail('${id}')" onkeydown="handleCardKeydown(event, '${id}')">
+    <article class="task-card" draggable="true" tabindex="0" role="button" data-id="${id}" onclick="openTaskDetail('${id}')" onkeydown="handleCardKeydown(event, '${id}')" ondragstart="startDragging(event, '${id}')" ondragend="endDragging(event)">
     <span class="task-label ${labelClass}">${escapeHtml(task.category)}</span>
     <div class="task-card-text">
     <h3 class="task-card-title">${escapeHtml(task.title)}</h3>
