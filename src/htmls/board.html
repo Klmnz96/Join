@@ -84,7 +84,13 @@
               aria-label="Add task to To do"
             ></button>
           </div>
-          <div id="toDo" class="column-list"></div>
+          <div
+            id="toDo"
+            class="column-list"
+            ondragover="allowDrop(event, 'toDo')"
+            ondragleave="handleDragLeave(event, 'toDo')"
+            ondrop="moveTo('toDo')"
+          ></div>
         </section>
 
         <section class="board-column" aria-labelledby="inProgressTitle">
@@ -96,7 +102,13 @@
               aria-label="Add task to In progress"
             ></button>
           </div>
-          <div id="inProgress" class="column-list"></div>
+          <div
+            id="inProgress"
+            class="column-list"
+            ondragover="allowDrop(event, 'inProgress')"
+            ondragleave="handleDragLeave(event, 'inProgress')"
+            ondrop="moveTo('inProgress')"
+          ></div>
         </section>
 
         <section class="board-column" aria-labelledby="awaitFeedbackTitle">
@@ -108,14 +120,26 @@
               aria-label="Add task to Await feedback"
             ></button>
           </div>
-          <div id="awaitFeedback" class="column-list"></div>
+          <div
+            id="awaitFeedback"
+            class="column-list"
+            ondragover="allowDrop(event, 'awaitFeedback')"
+            ondragleave="handleDragLeave(event, 'awaitFeedback')"
+            ondrop="moveTo('awaitFeedback')"
+          ></div>
         </section>
 
         <section class="board-column" aria-labelledby="doneTitle">
           <div class="column-head">
             <h2 id="doneTitle" class="column-title">Done</h2>
           </div>
-          <div id="done" class="column-list"></div>
+          <div
+            id="done"
+            class="column-list"
+            ondragover="allowDrop(event, 'done')"
+            ondragleave="handleDragLeave(event, 'done')"
+            ondrop="moveTo('done')"
+          ></div>
         </section>
       </div>
     </main>
