@@ -48,6 +48,7 @@
               type="search"
               placeholder="Find Task"
               autocomplete="off"
+              oninput="searchTasks()"
             />
             <span class="search-divider"></span>
             <button
@@ -70,7 +71,7 @@
         </div>
       </div>
 
-      <p id="searchEmptyMessage" class="search-empty" hidden>
+      <p id="searchEmptyMessage" class="search-empty" role="status" hidden>
         No results found
       </p>
 
