@@ -18,6 +18,7 @@ const PRIO_LABELS = {
 
 let tasks = {};
 let contacts = {};
+let currentDraggedId = null;
 
 /**
  * Loads tasks and contacts from Firebase and renders the board.
@@ -227,4 +228,64 @@ async function deleteTask(id) {
   delete tasks[id];
   closeTaskDetail();
   renderBoard();
+}
+
+/**
+ * Remembers which task is dragged and marks the card.
+ * @param {DragEvent} event - The dragstart event.
+ * @param {string} id - Firebase id of the task.
+ */
+function startDragging(event, id) {
+  currentDraggedId = id;
+  event.target.classList.add("dragging");
+}
+
+/**
+ * Removes the drag style from the card when dragging ends.
+ * @param {DragEvent} event - The dragend event.
+ */
+function endDragging(event) {
+  event.target.classList.remove("dragging");
+}
+
+/**
+ * Allows dropping into a column and highlights it.
+ * @param {DragEvent} event - The dragover event.
+ * @param {string} status - Column id, e.g. "toDo".
+ */
+function allowDrop(event, status) {
+  event.preventDefault();
+  setHighlight(status, true);
+}
+
+/**
+ * Removes the highlight when the card really leaves the column.
+ * @param {DragEvent} event - The dragleave event.
+ * @param {string} status - Column id, e.g. "toDo".
+ */
+function handleDragLeave(event, status) {
+  if (event.currentTarget.contains(event.relatedTarget)) return;
+  setHighlight(status, false);
+}
+
+/**
+ * Turns the drop highlight of a column on or off.
+ * @param {string} status - Column id, e.g. "toDo".
+ * @param {boolean} isActive - True to show the highlight.
+ */
+function setHighlight(status, isActive) {
+  document.getElementById(status).classList.toggle("drag-over", isActive);
+}
+
+/**
+ * Moves the dragged task into a new column and saves the new status.
+ * @param {string} status - Column id of the target column.
+ */
+async function moveTo(status) {
+  setHighlight(status, false);
+  let task = tasks[currentDraggedId];
+  if (!task || task.status === status) return;
+  task.status = status;
+  renderBoard();
+  await putData(`tasks/${currentDraggedId}/status`, task.status);
 }
