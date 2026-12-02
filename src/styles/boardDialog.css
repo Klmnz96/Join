@@ -146,6 +146,11 @@
   border-radius: var(--radius-label);
 }
 
+/* Dark mode: the dialog is dark blue, so the buttons need light text */
+[data-theme="dark"] .text-button {
+  color: var(--color-text);
+}
+
 .text-button:hover {
   color: var(--color-accent);
   font-weight: var(--font-weight-bold);
@@ -154,6 +159,68 @@
 .text-button img {
   width: 24px;
   height: 24px;
+}
+
+/* Confirmation pop-up before deleting a task */
+.confirm-dialog[open] {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+  width: min(420px, 90vw);
+}
+
+.confirm-title {
+  font-size: 32px;
+  font-weight: var(--font-weight-bold);
+}
+
+.confirm-text {
+  font-size: var(--font-size-input);
+  overflow-wrap: anywhere;
+}
+
+.confirm-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: var(--space-s);
+}
+
+/* Same look as the Add Task buttons, only inside this pop-up */
+.confirm-dialog .button-primary,
+.confirm-dialog .button-secondary {
+  padding: 12px var(--space-m);
+  font-size: var(--font-size-button);
+  font-weight: var(--font-weight-bold);
+  border-radius: var(--radius-input);
+}
+
+.confirm-dialog .button-primary {
+  background-color: var(--color-main);
+  color: var(--color-text-light);
+}
+
+.confirm-dialog .button-primary:hover {
+  background-color: var(--color-main-hover);
+  box-shadow: var(--shadow-button);
+}
+
+.confirm-dialog .button-secondary {
+  border: 1px solid var(--color-main);
+}
+
+.confirm-dialog .button-secondary:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+/* Dark mode: the pop-up is dark blue, so the buttons need other colors */
+[data-theme="dark"] .confirm-dialog .button-primary {
+  background-color: var(--color-background);
+}
+
+[data-theme="dark"] .confirm-dialog .button-secondary {
+  border-color: var(--color-text);
 }
 
 @media (max-width: 800px) {
