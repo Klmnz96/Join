@@ -62,18 +62,14 @@ function renderColumn(status) {
  * @returns {string} HTML of the card.
  */
 function getTaskCardHtml(id, task) {
-  let labelClass = getLabelClass(task.category);
-  let progressHtml = getSubtaskProgressHtml(task.subtasks);
-  let avatarsHtml = getAvatarsHtml(task.assignedTo);
-  let prioIcon = PRIO_ICONS[task.prio] || PRIO_ICONS.medium;
-  return getTaskCardTemplate(
-    id,
-    task,
-    labelClass,
-    progressHtml,
-    avatarsHtml,
-    prioIcon,
-  );
+  let view = {
+    labelClass: getLabelClass(task.category),
+    progressHtml: getSubtaskProgressHtml(task.subtasks),
+    avatarsHtml: getAvatarsHtml(task.assignedTo),
+    prioIcon: PRIO_ICONS[task.prio] || PRIO_ICONS.medium,
+    moveOptionsHtml: getMoveOptionsHtml(id, task.status),
+  };
+  return getTaskCardTemplate(id, task, view);
 }
 
 /**
@@ -148,6 +144,7 @@ function closeTaskDetail() {
  * @param {string} id - Firebase id of the task.
  */
 function handleCardKeydown(event, id) {
+  if (event.target !== event.currentTarget) return;
   if (event.key === "Enter") {
     event.preventDefault();
     openTaskDetail(id);
@@ -281,16 +278,65 @@ function setHighlight(status, isActive) {
 }
 
 /**
- * Moves the dragged task into a new column and saves the new status.
+ * Moves the dragged task into the column it was dropped on.
  * @param {string} status - Column id of the target column.
  */
 async function moveTo(status) {
   setHighlight(status, false);
-  let task = tasks[currentDraggedId];
+  await moveTask(currentDraggedId, status);
+}
+
+/**
+ * Gives a task a new status, updates the board and saves it in Firebase.
+ * Used by drag and drop and by the move menu.
+ * @param {string} id - Firebase id of the task.
+ * @param {string} status - Column id of the target column.
+ */
+async function moveTask(id, status) {
+  let task = tasks[id];
   if (!task || task.status === status) return;
   task.status = status;
   renderBoard();
-  await putData(`tasks/${currentDraggedId}/status`, task.status);
+  await putData(`tasks/${id}/status`, status);
+}
+
+/**
+ * Returns one menu button for every column except the current one.
+ * @param {string} id - Firebase id of the task.
+ * @param {string} currentStatus - Column the task is in now.
+ * @returns {string} HTML of the menu buttons.
+ */
+function getMoveOptionsHtml(id, currentStatus) {
+  let html = "";
+  for (let status of COLUMNS) {
+    if (status !== currentStatus) {
+      html += getMoveOptionTemplate(id, status, COLUMN_NAMES[status]);
+    }
+  }
+  return html;
+}
+
+/**
+ * Opens or closes the move menu of a card without opening the task detail.
+ * @param {MouseEvent} event - The click event on the move button.
+ * @param {string} id - Firebase id of the task.
+ */
+function toggleMoveMenu(event, id) {
+  event.stopPropagation();
+  let menu = document.getElementById("moveMenu-" + id);
+  menu.hidden = !menu.hidden;
+  event.currentTarget.setAttribute("aria-expanded", !menu.hidden);
+}
+
+/**
+ * Moves a task to the column chosen in the move menu.
+ * @param {MouseEvent} event - The click event on the menu button.
+ * @param {string} id - Firebase id of the task.
+ * @param {string} status - Column id of the target column.
+ */
+function selectMoveTarget(event, id, status) {
+  event.stopPropagation();
+  moveTask(id, status);
 }
 
 /**
