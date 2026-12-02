@@ -206,6 +206,65 @@
   background-color: var(--color-technical-task);
 }
 
+/* Move menu: alternative to drag and drop (mobile and keyboard) */
+.task-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xs);
+}
+
+.move-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  color: var(--color-text);
+  border-radius: var(--radius-round);
+}
+
+.move-button:hover {
+  background-color: var(--color-background);
+}
+
+.move-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px;
+  background-color: var(--color-main);
+  border-radius: var(--radius-input);
+}
+
+.move-menu[hidden] {
+  display: none;
+}
+
+/* Dark mode: the card is already dark blue, so the menu gets the darker background */
+[data-theme="dark"] .move-menu {
+  background-color: var(--color-background);
+}
+
+.move-menu-title {
+  padding: 4px var(--space-s);
+  color: var(--color-text-light);
+  font-weight: var(--font-weight-bold);
+}
+
+.move-menu-option {
+  padding: var(--space-xs) var(--space-s);
+  font-size: var(--font-size-body);
+  color: var(--color-menu-text);
+  text-align: left;
+  border-radius: var(--radius-input);
+}
+
+.move-menu-option:hover {
+  background-color: var(--color-main-active);
+}
+
 .task-card-text {
   display: flex;
   flex-direction: column;
