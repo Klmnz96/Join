@@ -7,7 +7,7 @@
  */
 function getTaskCardTemplate(id, task, view) {
   return `
-    <article class="task-card" draggable="true" tabindex="0" role="button" data-id="${id}" onclick="openTaskDetail('${id}')" onkeydown="handleCardKeydown(event, '${id}')" ondragstart="startDragging(event, '${id}')" ondragend="endDragging(event)">
+    <article class="task-card" draggable="true" tabindex="0" data-id="${id}" onclick="openTaskDetail('${id}')" onkeydown="handleCardKeydown(event, '${id}')" ondragstart="startDragging(event, '${id}')" ondragend="endDragging(event)">
     <div class="task-card-head">
     <span class="task-label ${view.labelClass}">${escapeHtml(task.category)}</span>
     <button class="move-button" type="button" aria-label="Move task to another column" aria-expanded="false" aria-controls="moveMenu-${id}" onclick="toggleMoveMenu(event, '${id}')">
@@ -111,7 +111,7 @@ function getTaskDetailTemplate(id, task, view) {
       <ul class="task-detail-subtasks">${view.subtasksHtml}</ul>
     </div>
     <div class="task-detail-actions">
-      <button class="text-button" type="button" aria-label="Delete task" onclick="deleteTask('${id}')">
+      <button class="text-button" type="button" aria-label="Delete task" onclick="openDeleteConfirm('${id}')">
         <img class="icon-adapt" src="../../assets/icons/delete.svg" alt="" />Delete
       </button>
       <span class="task-detail-divider"></span>
