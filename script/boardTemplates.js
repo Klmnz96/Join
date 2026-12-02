@@ -2,34 +2,44 @@
  * Returns the HTML for one task card.
  * @param {string} id - Firebase id of the task.
  * @param {Object} task - The task data.
- * @param {string} labelClass - CSS class for the category label.
- * @param {string} progressHtml - HTML of the subtask progress, or "".
- * @param {string} avatarsHtml - HTML of the assigned contacts.
- * @param {string} prioIcon - File name of the priority icon.
+ * @param {Object} view - Prepared values: labelClass, progressHtml, avatarsHtml, prioIcon, moveOptionsHtml.
  * @returns {string} HTML of the card.
  */
-function getTaskCardTemplate(
-  id,
-  task,
-  labelClass,
-  progressHtml,
-  avatarsHtml,
-  prioIcon,
-) {
+function getTaskCardTemplate(id, task, view) {
   return `
     <article class="task-card" draggable="true" tabindex="0" role="button" data-id="${id}" onclick="openTaskDetail('${id}')" onkeydown="handleCardKeydown(event, '${id}')" ondragstart="startDragging(event, '${id}')" ondragend="endDragging(event)">
-    <span class="task-label ${labelClass}">${escapeHtml(task.category)}</span>
+    <div class="task-card-head">
+    <span class="task-label ${view.labelClass}">${escapeHtml(task.category)}</span>
+    <button class="move-button" type="button" aria-label="Move task to another column" aria-expanded="false" aria-controls="moveMenu-${id}" onclick="toggleMoveMenu(event, '${id}')">
+    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M8 13V5.8L5.4 8.4 4 7l5-5 5 5-1.4 1.4L10 5.8V13H8Zm7 9-5-5 1.4-1.4 2.6 2.6V11h2v7.2l2.6-2.6L20 17l-5 5Z"/></svg>
+    </button>
+    </div>
+    <div id="moveMenu-${id}" class="move-menu" hidden>
+    <span class="move-menu-title">Move to</span>
+    ${view.moveOptionsHtml}
+    </div>
     <div class="task-card-text">
     <h3 class="task-card-title">${escapeHtml(task.title)}</h3>
     <p class="task-card-description">${escapeHtml(task.description)}</p>
     </div>
-    ${progressHtml}
+    ${view.progressHtml}
     <div class="task-card-footer">
-    <div class="avatar-group">${avatarsHtml}</div>
-    <img class="task-prio" src="../../assets/icons/${prioIcon}" alt="Priority ${escapeHtml(task.prio)}" />
+    <div class="avatar-group">${view.avatarsHtml}</div>
+    <img class="task-prio" src="../../assets/icons/${view.prioIcon}" alt="Priority ${escapeHtml(task.prio)}" />
     </div>
     </article>
     `;
+}
+
+/**
+ * Returns one button of the move menu.
+ * @param {string} id - Firebase id of the task.
+ * @param {string} status - Column id of the target column.
+ * @param {string} columnName - Visible name of the column, e.g. "In progress".
+ * @returns {string} HTML of the menu button.
+ */
+function getMoveOptionTemplate(id, status, columnName) {
+  return `<button class="move-menu-option" type="button" onclick="selectMoveTarget(event, '${id}', '${status}')">${columnName}</button>`;
 }
 
 /**
