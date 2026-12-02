@@ -20,6 +20,7 @@ let tasks = {};
 let contacts = {};
 let currentDraggedId = null;
 let searchTerm = "";
+let taskToDeleteId = null;
 
 /**
  * Loads tasks and contacts from Firebase and renders the board.
@@ -217,6 +218,32 @@ async function toggleSubtask(taskId, subtaskId) {
   subtask.done = !subtask.done;
   await putData(`tasks/${taskId}/subtasks/${subtaskId}/done`, subtask.done);
   renderBoard();
+}
+
+/**
+ * Opens the confirmation pop-up before a task is deleted.
+ * @param {string} id - Firebase id of the task.
+ */
+function openDeleteConfirm(id) {
+  taskToDeleteId = id;
+  document.getElementById("confirmText").textContent =
+    `"${tasks[id].title}" will be deleted for the whole team.`;
+  document.getElementById("confirmDialog").showModal();
+}
+
+/**
+ * Closes the confirmation pop-up without deleting anything.
+ */
+function closeDeleteConfirm() {
+  document.getElementById("confirmDialog").close();
+}
+
+/**
+ * Deletes the task the user confirmed in the pop-up.
+ */
+async function confirmDelete() {
+  closeDeleteConfirm();
+  await deleteTask(taskToDeleteId);
 }
 
 /**
