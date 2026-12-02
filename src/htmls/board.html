@@ -153,6 +153,30 @@
       onclick="closeDialogOnBackdropClick(event)"
     ></dialog>
 
+    <!-- Confirmation pop-up before a task is deleted -->
+    <dialog
+      id="confirmDialog"
+      class="board-dialog confirm-dialog"
+      aria-labelledby="confirmTitle"
+      aria-describedby="confirmText"
+      onclick="closeDialogOnBackdropClick(event)"
+    >
+      <h2 id="confirmTitle" class="confirm-title">Delete task?</h2>
+      <p id="confirmText" class="confirm-text"></p>
+      <div class="confirm-actions">
+        <button
+          class="button-secondary"
+          type="button"
+          onclick="closeDeleteConfirm()"
+        >
+          Cancel
+        </button>
+        <button class="button-primary" type="button" onclick="confirmDelete()">
+          Delete
+        </button>
+      </div>
+    </dialog>
+
     <!-- Add task overlay: the form comes from the shared Add Task template -->
     <dialog
       id="addTaskDialog"
