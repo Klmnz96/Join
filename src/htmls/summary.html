@@ -36,13 +36,12 @@
             <p class="headline-txt">Key Metrics at a Glance</p>
           </div>
 
-          <section>
+          <section class="summary-cards" aria-label="Task overview">
             <a class="task-summary summary-above" href="board.html">
               <svg
                 class="summary-icon summary-icon-todo"
                 viewBox="0 0 69 69"
-                role="img"
-                aria-label="To-do"
+                aria-hidden="true"
                 xmlns="http://www.w3.org/2000/svg"
               >
                 <circle
@@ -57,7 +56,7 @@
                 />
               </svg>
               <div class="summary-txt-container">
-                <h3 id="summaryTodoCount">0</h3>
+                <span class="summary-count" id="summaryTodoCount">0</span>
                 <p class="summary-txt">To-do</p>
               </div>
             </a>
@@ -66,8 +65,7 @@
               <svg
                 class="summary-icon summary-icon-done"
                 viewBox="0 0 69 69"
-                role="img"
-                aria-label="Done"
+                aria-hidden="true"
                 xmlns="http://www.w3.org/2000/svg"
               >
                 <circle
@@ -86,7 +84,7 @@
                 />
               </svg>
               <div class="summary-txt-container">
-                <h3 id="summaryDoneCount">0</h3>
+                <span class="summary-count" id="summaryDoneCount">0</span>
                 <p class="summary-txt">Done</p>
               </div>
             </a>
@@ -95,41 +93,42 @@
               <img
                 class="summary-icon"
                 src="../../assets/icons/urgent.svg"
-                alt="Urgent"
+                alt=""
               />
               <div class="summary-txt-container">
-                <h3 id="summaryUrgentCount">0</h3>
+                <span class="summary-count" id="summaryUrgentCount">0</span>
                 <p class="summary-txt">Urgent</p>
               </div>
 
               <div class="summary-seperator"></div>
 
               <div class="summary-txt-container">
-                <h4 id="summaryUpcomingDeadline">No deadline</h4>
-                <p class="summary-txt deadline">Upcoming Deadline</p>
+                <span class="summary-deadline-date" id="summaryUpcomingDeadline">No deadline</span>
+                <p class="summary-txt deadline" id="summaryDeadlineLabel">Upcoming Deadline</p>
               </div>
             </a>
 
             <a class="task-summary summary-below" href="board.html">
-              <h3 id="summaryBoardCount">0</h3>
+              <span class="summary-count" id="summaryBoardCount">0</span>
               <p class="summary-txt summary-below-txt">Tasks in Board</p>
             </a>
 
             <a class="task-summary summary-below" href="board.html">
-              <h3 id="summaryInProgressCount">0</h3>
+              <span class="summary-count" id="summaryInProgressCount">0</span>
               <p class="summary-txt summary-below-txt">Tasks in Progress</p>
             </a>
 
             <a class="task-summary summary-below" href="board.html">
-              <h3 id="summaryAwaitFeedbackCount">0</h3>
+              <span class="summary-count" id="summaryAwaitFeedbackCount">0</span>
               <p class="summary-txt summary-below-txt">Awaiting Feedback</p>
             </a>
           </section>
         </div>
         <div class="summary-greeting">
           <h2>
-            <span class="greeting-message">Good Morning,</span><br /><span
+            <span class="greeting-message" id="greetingMessage">Good Morning,</span><br /><span
               class="name"
+              id="greetingName"
             ></span>
           </h2>
         </div>

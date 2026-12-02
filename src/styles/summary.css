@@ -1,4 +1,3 @@
-
 body {
     min-width: 320px;
 }
@@ -14,7 +13,7 @@ main {
     width: max-content;
     margin: 0 0 clamp(24px, 4vh, 50px);
 }
-h1 {
+.summary-headline h1 {
     font-size: var(--font-size-title);
 }
 .headline-txt {
@@ -38,7 +37,7 @@ h1 {
     align-items: center;
     gap: var(--space-m);
 }
-section {
+.summary-cards {
     display: grid;
     grid-template-columns: repeat(6, minmax(0, 1fr));
     column-gap: 28px;
@@ -58,12 +57,16 @@ section {
     align-self: center;
     margin: 0 clamp(8px, 1.65vw, 24px);
 }
-h3 {
+.summary-count {
+    display: block;
     font-size: clamp(44px, 4.45vw, 64px);
+    font-weight: var(--font-weight-bold);
     text-align: center;
 }
-h4 {
+.summary-deadline-date {
+    display: block;
     font-size: clamp(16px, 1.46vw, 21px);
+    font-weight: var(--font-weight-bold);
     color: var(--color-text);
     padding-bottom: 13px;
 }
@@ -79,17 +82,16 @@ h4 {
 }
 
 /* ---------- Greeting ---------- */
-h2 {
+.summary-greeting h2 {
     font-size: clamp(32px, 3.25vw, 47px);
     color: var(--color-text);
     font-weight: 500;
 }
-.name {
+.summary-greeting .name {
     font-size: clamp(40px, 4.45vw, 64px);
     font-weight: 700;
     color: var(--color-accent);
 }
-
 
 /* ---------- Task cards ---------- */
 .task-summary {
@@ -102,27 +104,10 @@ h2 {
     border-radius: clamp(20px, 2.1vw, 30px);
     border: 1px solid var(--color-border);
     box-shadow: var(--shadow-card);
-    transition: transform 180ms ease;
-}
-.task-summary:hover {
     cursor: pointer;
-    transform: scale(1.04);
-    background-color: var(--color-summary-hover);
-    color: var(--color-text-light);
-}
-.summary-above:first-child:hover { transform-origin: top left; }
-.summary-above:nth-child(2):hover { transform-origin: top right; }
-.summary-middle:hover {
-    transform: scaleY(1.07);
-    transform-origin: center top;
-}
-.summary-below:nth-child(4):hover { transform-origin: left bottom; }
-.summary-below:nth-child(5):hover { transform-origin: center bottom; }
-.summary-below:nth-child(6):hover { transform-origin: right bottom; }
-.task-summary:hover h3,
-.task-summary:hover h4,
-.task-summary:hover .summary-txt {
-    color: var(--color-text-light);
+    transition:
+        transform var(--transition-fast),
+        background-color var(--transition-fast);
 }
 .summary-above {
     grid-column: span 3;
@@ -141,12 +126,35 @@ h2 {
 
 /* ------------ Icons ------------- */
 .summary-icon { width: clamp(40px, 4.8vw, 69px); }
-.task-summary:hover .summary-icon-todo circle,
-.task-summary:hover .summary-icon-done circle {
-    fill: var(--color-text-light);
+
+/* ---------- Hover (only on devices with a real mouse, so it doesn't stick on touch) ---------- */
+@media (hover: hover) {
+    .task-summary:hover {
+        transform: scale(1.04);
+        background-color: var(--color-summary-hover);
+        color: var(--color-text-light);
+    }
+    .summary-above:first-child:hover { transform-origin: top left; }
+    .summary-above:nth-child(2):hover { transform-origin: top right; }
+    .summary-middle:hover {
+        transform: scale(1.03);
+        transform-origin: center top;
+    }
+    .summary-below:nth-child(4):hover { transform-origin: left bottom; }
+    .summary-below:nth-child(5):hover { transform-origin: center bottom; }
+    .summary-below:nth-child(6):hover { transform-origin: right bottom; }
+    .task-summary:hover .summary-count,
+    .task-summary:hover .summary-deadline-date,
+    .task-summary:hover .summary-txt {
+        color: var(--color-text-light);
+    }
+    .task-summary:hover .summary-icon-todo circle,
+    .task-summary:hover .summary-icon-done circle {
+        fill: var(--color-text-light);
+    }
+    .task-summary:hover .summary-icon-todo path { fill: var(--color-summary-hover); }
+    .task-summary:hover .summary-icon-done path { stroke: var(--color-summary-hover); }
 }
-.task-summary:hover .summary-icon-todo path { fill: var(--color-summary-hover); }
-.task-summary:hover .summary-icon-done path { stroke: var(--color-summary-hover); }
 
 /* ---------- Responsive ---------- */
 
@@ -161,13 +169,13 @@ h2 {
         gap: var(--space-s);
     }
     .summary-greeting { display: none; }
-   
+}
 
 @media (max-width: 800px) {
-    h1 { font-size: clamp(34px, 10vw, 48px); }
+    .summary-headline h1 { font-size: clamp(34px, 10vw, 48px); }
     .headline-txt { font-size: clamp(16px, 4vw, 18px); }
-    .summary-headline { 
-        width:auto;
+    .summary-headline {
+        width: auto;
         flex-direction: column;
         align-items: flex-start;
     }
@@ -178,7 +186,7 @@ h2 {
         margin: 12px 0 0;
         align-self: flex-start;
     }
-    .summary-container { 
+    .summary-container {
         display: flex;
         justify-content: center;
     }
@@ -190,11 +198,11 @@ h2 {
         gap: 8px;
     }
     .summary-icon { width: clamp(32px, 11vw, 48px); }
-    h3 { font-size: clamp(38px, 12vw, 52px); }
-    h4 {padding-bottom: 8px;}
+    .summary-count { font-size: clamp(38px, 12vw, 52px); }
+    .summary-deadline-date { padding-bottom: 8px; }
     .summary-below { gap: 4px; }
 
-     .summary-greeting.summary-greeting-intro {
+    .summary-greeting.summary-greeting-intro {
         position: fixed;
         inset: 0;
         z-index: 20;
@@ -209,6 +217,7 @@ h2 {
     .summary-greeting .name { font-size: clamp(42px, 8vw, 64px); }
 }
 
+/* Reduced motion is handled globally in standard.css */
 @keyframes summary-greeting-intro {
     0%,
     75% {
@@ -220,15 +229,3 @@ h2 {
         visibility: hidden;
     }
 }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .summary-greeting.summary-greeting-intro {
-        animation-duration: 1ms;
-        animation-timing-function: steps(1, end);
-    }
-}
-
-
-
-
