@@ -330,19 +330,6 @@
   color: var(--color-accent);
 }
 
-/* Toast */
-.toast {
-  position: fixed;
-  right: var(--space-m);
-  bottom: var(--space-xxl);
-  z-index: 200;
-  padding: var(--space-s) var(--space-m);
-  background-color: var(--color-main);
-  color: var(--color-text-light);
-  border-radius: var(--radius-input);
-  box-shadow: var(--shadow-button);
-}
-
 @media (max-width: 1200px) {
   .add-task-page {
     padding: var(--space-xl) var(--space-l);
@@ -374,9 +361,5 @@
 
   .required-note {
     align-self: flex-start;
-  }
-
-  .toast {
-    bottom: 100px;
   }
 }
