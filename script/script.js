@@ -81,13 +81,56 @@ function closeUserMenuOnOutsideClick(event) {
 }
 
 /**
- * Logs the user out and goes back to the login page.
- * The login feature can be extend this later (e.g. clear the saved user).
+ * Logs the user out: clears all session data (user, greeting) and goes back to the login page.
  */
 function logout() {
-  sessionStorage.removeItem("greetingShown");
+  sessionStorage.clear();
   window.location.href = "../../index.html";
 }
 
 applySavedTheme();
 document.addEventListener("click", closeUserMenuOnOutsideClick);
+
+/**
+ * Escapes special HTML characters, so text from the database is shown as text
+ * and never runs as HTML or JavaScript (protection against XSS).
+ * @param {string} text - Text from the database.
+ * @returns {string} Safe text for use in templates.
+ */
+function escapeHtml(text) {
+  return String(text ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
+}
+
+/**
+ * Returns the initials of a name, e.g. "Anna Becker" -> "AB".
+ * @param {string} name - Full name of the contact.
+ * @returns {string} One or two capital letters.
+ */
+function getInitials(name) {
+  let parts = name.trim().split(" ");
+  let first = parts[0][0];
+  let last = parts.length > 1 ? parts[parts.length - 1][0] : "";
+  return (first + last).toUpperCase();
+}
+
+/**
+ * Closes a dialog when the user clicks on the dark backdrop outside of it.
+ * Clicks inside the dialog and keyboard clicks are ignored.
+ * @param {MouseEvent} event - The click event on the dialog.
+ */
+function closeDialogOnBackdropClick(event) {
+  let dialog = event.currentTarget;
+  if (event.target !== dialog) return;
+  let rect = dialog.getBoundingClientRect();
+  let isOutside =
+    event.clientX < rect.left ||
+    event.clientX > rect.right ||
+    event.clientY < rect.top ||
+    event.clientY > rect.bottom;
+  if (isOutside) dialog.close();
+}
