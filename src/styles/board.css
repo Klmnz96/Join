@@ -376,8 +376,8 @@
     padding: var(--space-m) var(--space-s);
   }
 
-  .board-title {
-    font-size: 47px;
+  #board-title {
+    font-size: 90px;
   }
 
   /* Mobile head like Figma: title and square plus button in one row, search below */
