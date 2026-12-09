@@ -13,13 +13,16 @@
     <link rel="stylesheet" href="../styles/variables.css" />
     <link rel="stylesheet" href="../styles/standard.css" />
     <link rel="stylesheet" href="../styles/layout.css" />
-    <link rel="stylesheet" href="../styles/standard.css" />
     <link rel="stylesheet" href="../styles/contacts.css" />
     <script src="../../script/api.js"></script>
     <script src="../../script/script.js"></script>
     <script src="../../script/contacts.js"></script>
   </head>
 
+  
+  
+  
+  
   <body class="app" onload="initLayout(); renderContacts()">
     <!-- Sidebar and header come from the shared templates (built by the team) -->
     <div
@@ -28,9 +31,151 @@
     ></div>
     <div id="headerContainer" w3-include-html="../templates/header.html"></div>
 
+    <!-- Dialog: add a new contact (button "Add new contact") -->
+    <dialog id="overlay-add-contact">
+      <div class="overlay-add-contact-container">
+        <div class="overlay-add-contact-header">
+          <img src="../../assets/img/logoWhite.svg" alt="Join Logo" />
+          <h2 class="overlay-add-contact-title">Add contact</h2>
+          <p class="overlay-add-contact-subtitle">Tasks are better with a team!</p>
+          <div class="overlay-add-contact-line"></div>
+        </div>
+
+        <div class="overlay-add-contact-body">
+          <button
+            type="button"
+            id="btn-close-overlay-add-contact"
+            class="overlay-add-contact-close"
+            onclick="closeAddContactDialog()"
+          >
+            <img src="../../assets/icons/close.svg" alt="close overlay" />
+          </button>
+
+          <div class="overlay-add-contact-avatar">
+            <img src="../../assets/icons/person.svg" alt="" />
+          </div>
+
+          <form id="addContactForm" onsubmit="addContact(event)">
+            <label class="overlay-add-contact-field">
+              <input
+                type="text"
+                id="addContactName"
+                name="name"
+                placeholder="Name"
+                required
+              />
+              <img src="../../assets/icons/person.svg" alt="" />
+            </label>
+            <label class="overlay-add-contact-field">
+              <input
+                type="email"
+                id="addContactEmail"
+                name="email"
+                placeholder="Email"
+                required
+              />
+              <img src="../../assets/icons/mail.svg" alt="" />
+            </label>
+            <label class="overlay-add-contact-field">
+              <input
+                type="tel"
+                id="addContactPhone"
+                name="phone"
+                placeholder="Phone"
+                required
+              />
+              <img src="../../assets/icons/phone.svg" alt="" />
+            </label>
+            <div class="overlay-add-contact-buttons">
+              <button
+                type="button"
+                id="btn-cancel-add-contact"
+                onclick="closeAddContactDialog()"
+              >
+                Cancel <img src="../../assets/icons/close.svg" alt="" />
+              </button>
+              <button type="submit" id="btn-submit-add-contact">
+                Create contact <img src="../../assets/icons/checkWhite.svg" alt="" />
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- Dialog: edit an existing contact (click on a contact) -->
+    <dialog id="overlay-edit-contact">
+      <div class="overlay-edit-contact-container">
+        <div class="overlay-edit-contact-header">
+          <img src="../../assets/img/logoWhite.svg" alt="Join Logo" />
+          <h2 class="overlay-edit-contact-title">Edit contact</h2>
+          <div class="overlay-edit-contact-line"></div>
+        </div>
+
+        <div class="overlay-edit-contact-body">
+          <button
+            type="button"
+            id="btn-close-overlay-edit-contact"
+            class="overlay-edit-contact-close"
+            onclick="closeEditContactDialog()"
+          >
+            <img src="../../assets/icons/close.svg" alt="close overlay" />
+          </button>
+
+          <!-- Initials and color are set in openEditContactDialog() -->
+          <div id="editContactAvatar" class="overlay-edit-contact-avatar"></div>
+
+          <form id="editContactForm" onsubmit="editContact(event)">
+            <label class="overlay-edit-contact-field">
+              <input
+                type="text"
+                id="editContactName"
+                name="name"
+                placeholder="Name"
+                required
+              />
+              <img src="../../assets/icons/person.svg" alt="" />
+            </label>
+            <label class="overlay-edit-contact-field">
+              <input
+                type="email"
+                id="editContactEmail"
+                name="email"
+                placeholder="Email"
+                required
+              />
+              <img src="../../assets/icons/mail.svg" alt="" />
+            </label>
+            <label class="overlay-edit-contact-field">
+              <input
+                type="tel"
+                id="editContactPhone"
+                name="phone"
+                placeholder="Phone"
+                required
+              />
+              <img src="../../assets/icons/phone.svg" alt="" />
+            </label>
+            <div class="overlay-edit-contact-buttons">
+              <button
+                type="button"
+                id="btn-cancel-edit-contact"
+                onclick="closeEditContactDialog()"
+              >
+                Cancel <img src="../../assets/icons/close.svg" alt="" />
+              </button>
+              <button type="submit" id="btn-submit-edit-contact">
+                Save <img src="../../assets/icons/checkWhite.svg" alt="" />
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </dialog>
+
     <main id="contacts-page">
         <section class="contacts-list">
-          <button id="btn-new-contact">
+          <button id="btn-new-contact" onclick="openAddContactDialog()">
             Add new contact
             <img
               id="icon-new-contact"
@@ -38,26 +183,16 @@
               alt="new contact"
             />
           </button>
-          <img
-            id="icon-new-contact"
-            src="/assets/icons/person_add.svg"
-            alt="new contact"
-          />
           <div id="contacts-list-contact"></div>
         </section>
 
         <section class="contact-details">
           <article id="contact-details-container">
             <div class="contact-details-header">
-              <h3>Contacts</h3>
+              <p id="contact-title">Contacts</p>
               <div class="seperator"></div>
               <p class="headline-txt">Better with a team</p>
             </div>
-
-
-
-
-
             
           </article>
         </section>

@@ -1,5 +1,11 @@
 const AVATAR_COLORS = ["#6e3cff", "#e96fff", "#f4b620", "#4fd1b5", "#3d2a8c", "#ff7a00"];
 
+/** Zuletzt geladene Kontakte, damit der Edit-Dialog sie per ID findet. */
+let contactList = [];
+
+/** ID des Kontakts, der gerade im Edit-Dialog bearbeitet wird. */
+let editingContactId = null;
+
 /** Lädt die Kontakte aus Firebase und zeigt sie an. */
 async function renderContacts() {
   const container = document.getElementById("contacts-list-contact");
@@ -7,6 +13,7 @@ async function renderContacts() {
   try {
     const data = await loadData("contacts");
     const contacts = sortContactsByName(toContactArray(data));
+    contactList = contacts;
     showContacts(container, contacts);
   } catch (error) {
     console.error("Kontakte konnten nicht geladen werden:", error);
@@ -80,6 +87,7 @@ function createContactCard(contact) {
   const card = document.createElement("div");
   card.className = "contact-card";
   card.dataset.id = contact.id;
+  card.onclick = () => openEditContactDialog(contact.id);
   card.append(createAvatar(contact), info);
   return card;
 }
@@ -105,4 +113,81 @@ function showContacts(container, contacts) {
 /** Zeigt eine Fehlermeldung statt der Kontaktliste. */
 function showLoadError(container) {
   container.textContent = "Fehler beim Laden der Daten.";
+}
+
+/**
+ * Liest die Formularwerte eines Dialogs aus.
+ * @param {string} prefix - "add" oder "edit", passend zu den Input-IDs.
+ */
+function getContactFormData(prefix) {
+  return {
+    name: document.getElementById(prefix + "ContactName").value.trim(),
+    email: document.getElementById(prefix + "ContactEmail").value.trim(),
+    phone: document.getElementById(prefix + "ContactPhone").value.trim(),
+  };
+}
+
+/* ---------- Dialog "Add contact" ---------- */
+
+/** Öffnet den Dialog "Add contact" mit leerem Formular. */
+function openAddContactDialog() {
+  document.getElementById("addContactForm").reset();
+  document.getElementById("overlay-add-contact").showModal();
+}
+
+/** Schließt den Dialog "Add contact". */
+function closeAddContactDialog() {
+  document.getElementById("overlay-add-contact").close();
+}
+
+/** Speichert den neuen Kontakt in Firebase und lädt die Liste neu. */
+async function addContact(event) {
+  event.preventDefault();
+  try {
+    await postData("contacts", getContactFormData("add"));
+    closeAddContactDialog();
+    await renderContacts();
+  } catch (error) {
+    console.error("Kontakt konnte nicht gespeichert werden:", error);
+  }
+}
+
+/* ---------- Dialog "Edit contact" ---------- */
+
+/**
+ * Öffnet den Dialog "Edit contact" mit den Daten des Kontakts.
+ * @param {string} id - ID des Kontakts aus Firebase.
+ */
+function openEditContactDialog(id) {
+  const contact = contactList.find((entry) => entry.id === id);
+  if (!contact) return;
+  editingContactId = id;
+  document.getElementById("editContactName").value = contact.name ?? "";
+  document.getElementById("editContactEmail").value = contact.email ?? "";
+  document.getElementById("editContactPhone").value = contact.phone ?? "";
+  const avatar = document.getElementById("editContactAvatar");
+  avatar.textContent = getInitials(contact.name);
+  avatar.style.backgroundColor = getAvatarColor(contact.name);
+  document.getElementById("overlay-edit-contact").showModal();
+}
+
+/** Schließt den Dialog "Edit contact". */
+function closeEditContactDialog() {
+  editingContactId = null;
+  document.getElementById("overlay-edit-contact").close();
+}
+
+/** Speichert die Änderungen am Kontakt und lädt die Liste neu. */
+async function editContact(event) {
+  event.preventDefault();
+  const contact = contactList.find((entry) => entry.id === editingContactId);
+  if (!contact) return;
+  const { id, ...oldData } = contact;
+  try {
+    await putData("contacts/" + id, { ...oldData, ...getContactFormData("edit") });
+    closeEditContactDialog();
+    await renderContacts();
+  } catch (error) {
+    console.error("Kontakt konnte nicht geändert werden:", error);
+  }
 }

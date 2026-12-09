@@ -6,11 +6,262 @@
 }
 
 
+/* ===== Dialogs "Add contact" + "Edit contact" (same look, Figma) ===== */
 
+/* margin: auto centers the dialog again (standard.css resets every margin to 0) */
+#overlay-add-contact,
+#overlay-edit-contact {
+  width: min(1212px, 95vw);
+  height: 594px;
+  max-height: 95vh;
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  background-color: var(--color-surface);
+  border: none;
+  border-radius: var(--radius-dialog);
+  box-shadow: var(--shadow-card);
+}
 
+#overlay-add-contact::backdrop,
+#overlay-edit-contact::backdrop {
+  background-color: rgba(0, 0, 0, 0.3);
+}
 
+.overlay-add-contact-container,
+.overlay-edit-contact-container {
+  display: flex;
+  height: 100%;
+}
 
+/* Left: dark panel with logo, title and blue line */
+.overlay-add-contact-header,
+.overlay-edit-contact-header {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-s);
+  flex: 0 0 467px;
+  padding: var(--space-xl);
+  background-color: var(--color-main);
+  color: var(--color-text-light);
+}
 
+/* Logo size from Figma */
+.overlay-add-contact-header > img,
+.overlay-edit-contact-header > img {
+  width: 55.6px;
+  height: 66.48px;
+}
+
+.overlay-add-contact-title,
+.overlay-edit-contact-title {
+  font-size: var(--font-size-title);
+  line-height: 1.1;
+}
+
+.overlay-add-contact-subtitle {
+  font-size: 27px;
+}
+
+.overlay-add-contact-line,
+.overlay-edit-contact-line {
+  width: 90px;
+  height: 3px;
+  background-color: var(--color-accent);
+  border-radius: 2px;
+}
+
+/* Right: avatar next to the form */
+.overlay-add-contact-body,
+.overlay-edit-contact-body {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xl);
+  flex: 1;
+  padding: var(--space-xl);
+}
+
+.overlay-add-contact-close,
+.overlay-edit-contact-close {
+  position: absolute;
+  top: var(--space-l);
+  right: var(--space-l);
+  display: flex;
+  padding: 4px;
+  border-radius: var(--radius-round);
+}
+
+.overlay-add-contact-close:hover,
+.overlay-edit-contact-close:hover {
+  background-color: var(--color-icon-light);
+}
+
+.overlay-add-contact-close img,
+.overlay-edit-contact-close img {
+  width: 24px;
+  height: 24px;
+}
+
+.overlay-add-contact-avatar,
+.overlay-edit-contact-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 120px;
+  height: 120px;
+  font-size: 47px;
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-light);
+  background-color: var(--color-border);
+  border: 3px solid var(--color-surface);
+  border-radius: var(--radius-round);
+  box-shadow: var(--shadow-card);
+}
+
+/* person.svg is grey, here it should be white */
+.overlay-add-contact-avatar img {
+  width: 64px;
+  height: 64px;
+  filter: brightness(0) invert(1);
+}
+
+#addContactForm,
+#editContactForm {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+  width: 100%;
+  max-width: 422px;
+}
+
+/* Input with icon on the right, the box around both has the border */
+.overlay-add-contact-field,
+.overlay-edit-contact-field {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  height: 50px;
+  padding: 0 var(--space-s);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-input);
+  cursor: text;
+  transition: border-color var(--transition-fast);
+}
+
+.overlay-add-contact-field:focus-within,
+.overlay-edit-contact-field:focus-within {
+  border-color: var(--color-accent);
+}
+
+.overlay-add-contact-field input,
+.overlay-edit-contact-field input {
+  flex: 1;
+  min-width: 0;
+  outline: none;
+}
+
+.overlay-add-contact-field input::placeholder,
+.overlay-edit-contact-field input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.overlay-add-contact-field img,
+.overlay-edit-contact-field img {
+  width: 24px;
+  height: 24px;
+}
+
+.overlay-add-contact-buttons,
+.overlay-edit-contact-buttons {
+  display: flex;
+  gap: var(--space-m);
+  margin-top: var(--space-m);
+}
+
+#btn-cancel-add-contact,
+#btn-cancel-edit-contact,
+#btn-submit-add-contact,
+#btn-submit-edit-contact {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: 12px var(--space-s);
+  font-size: var(--font-size-button);
+  border-radius: var(--radius-input);
+}
+
+#btn-cancel-add-contact,
+#btn-cancel-edit-contact {
+  border: 1px solid var(--color-main);
+}
+
+#btn-cancel-add-contact:hover,
+#btn-cancel-edit-contact:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+  box-shadow: var(--shadow-button);
+}
+
+#btn-submit-add-contact,
+#btn-submit-edit-contact {
+  font-weight: var(--font-weight-bold);
+  background-color: var(--color-main);
+  color: var(--color-text-light);
+}
+
+#btn-submit-add-contact:hover,
+#btn-submit-edit-contact:hover {
+  background-color: var(--color-accent);
+  box-shadow: var(--shadow-button);
+}
+
+#btn-cancel-add-contact img,
+#btn-cancel-edit-contact img,
+#btn-submit-add-contact img,
+#btn-submit-edit-contact img {
+  width: 24px;
+  height: 24px;
+}
+
+/* Dark mode: dark icons in the white part become light */
+[data-theme="dark"] .overlay-add-contact-body > button img,
+[data-theme="dark"] .overlay-edit-contact-body > button img,
+[data-theme="dark"] .overlay-add-contact-field img,
+[data-theme="dark"] .overlay-edit-contact-field img,
+[data-theme="dark"] #btn-cancel-add-contact img,
+[data-theme="dark"] #btn-cancel-edit-contact img {
+  filter: invert(1);
+}
+
+/* Smaller screens: dark panel on top, form below */
+@media (max-width: 1100px) {
+  #overlay-add-contact,
+  #overlay-edit-contact {
+    height: auto;
+  }
+
+  .overlay-add-contact-container,
+  .overlay-edit-contact-container {
+    flex-direction: column;
+  }
+
+  .overlay-add-contact-header,
+  .overlay-edit-contact-header {
+    flex: none;
+    padding: var(--space-l);
+  }
+
+  .overlay-add-contact-body,
+  .overlay-edit-contact-body {
+    flex-direction: column;
+    gap: var(--space-m);
+    overflow-y: auto;
+  }
+}
 
 #contacts {
   display: flex;
@@ -27,14 +278,53 @@
 #contacts-page {
  display: flex;
  flex-direction: row;
+ height: calc(100vh - 96px);
 }
 
 .contacts-list {
   display: flex;
-  flex-direction: column; 
+  flex-direction: column;
   align-items: center;
   width :424px;
+  min-height: 0;
+}
 
+/* Details take the remaining width next to the list */
+.contact-details {
+  flex: 1;
+  min-width: 0;
+  overflow-y: auto;
+  padding: var(--space-xxl);
+}
+
+/* Only the list scrolls, the button stays at the top */
+#contacts-list-contact {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  margin-top: var(--space-m);
+  overflow-y: auto;
+  /* Keeps space for the scrollbar, so the list does not jump */
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-text-muted) transparent;
+}
+
+/* Fallback for Safari (Chrome and Firefox use the two lines above) */
+#contacts-list-contact::-webkit-scrollbar {
+  width: 8px;
+}
+
+#contacts-list-contact::-webkit-scrollbar-thumb {
+  background-color: var(--color-text-muted);
+  border-radius: 8px;
+}
+
+/* Mobile: header 80px + bottom menu 80px */
+@media (max-width: 800px) {
+  #contacts-page {
+    height: calc(100vh - 160px);
+  }
 }
 #btn-new-contact {
   display: flex; 
@@ -90,6 +380,11 @@
   background-color: #29abe2;
 }
 
+.contact-group{
+  padding-left: 30px;
+  gap: var(--space-s);
+ 
+}
 
 .contact-card {
   display: flex;
