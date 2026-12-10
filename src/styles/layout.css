@@ -91,7 +91,7 @@
 }
 
 .legal-link {
-  color: var(--color-text-muted);
+  color: var(--color-menu-text);
   transition: color var(--transition-fast);
 }
 
