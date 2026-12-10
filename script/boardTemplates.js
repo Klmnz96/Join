@@ -67,7 +67,7 @@ function getProgressTemplate(done, total, percent) {
  * @returns {string} HTML of the avatar.
  */
 function getAvatarTemplate(initials, color) {
-  return `<span class="avatar" style="background-color: ${escapeHtml(color)}">${escapeHtml(initials)}</span>`;
+  return `<span class="avatar" style="background-color: ${escapeHtml(color)}; color: ${getTextColor(color)}">${escapeHtml(initials)}</span>`;
 }
 
 /**
@@ -131,7 +131,7 @@ function getTaskDetailTemplate(id, task, view) {
 function getDetailPersonTemplate(initials, contact) {
   return `
     <li>
-      <span class="avatar avatar--large" style="background-color: ${escapeHtml(contact.color)}">${escapeHtml(initials)}</span>${escapeHtml(contact.name)}
+      <span class="avatar avatar--large" style="background-color: ${escapeHtml(contact.color)}; color: ${getTextColor(contact.color)}">${escapeHtml(initials)}</span>${escapeHtml(contact.name)}
     </li>
   `;
 }
