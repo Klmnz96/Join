@@ -25,10 +25,12 @@ function closeTaskDetail() {
 
 /**
  * Opens the task detail when Enter is pressed on a focused card.
+ * Escape closes the move menu of the card.
  * @param {KeyboardEvent} event - The keydown event.
  * @param {string} id - Firebase id of the task.
  */
 function handleCardKeydown(event, id) {
+  if (event.key === "Escape") closeMoveMenu(id);
   if (event.target !== event.currentTarget) return;
   if (event.key === "Enter") {
     event.preventDefault();

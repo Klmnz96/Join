@@ -99,6 +99,19 @@ function toggleMoveMenu(event, id) {
 }
 
 /**
+ * Closes the move menu of a card and puts the focus back on its button.
+ * @param {string} id - Firebase id of the task.
+ */
+function closeMoveMenu(id) {
+  let menu = document.getElementById("moveMenu-" + id);
+  if (menu.hidden) return;
+  let button = menu.closest(".task-card").querySelector(".move-button");
+  menu.hidden = true;
+  button.setAttribute("aria-expanded", "false");
+  button.focus();
+}
+
+/**
  * Moves a task to the column chosen in the move menu.
  * @param {MouseEvent} event - The click event on the menu button.
  * @param {string} id - Firebase id of the task.
