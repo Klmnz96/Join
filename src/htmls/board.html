@@ -1,122 +1,195 @@
 <!doctype html>
 <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Join | Board</title>
+    <link
+      rel="icon"
+      href="../../assets/icons/logoFavicon.svg"
+      type="image/svg+xml"
+    />
+    <link rel="stylesheet" href="../styles/fonts.css" />
+    <link rel="stylesheet" href="../styles/variables.css" />
+    <link rel="stylesheet" href="../styles/standard.css" />
+    <link rel="stylesheet" href="../styles/layout.css" />
+    <link rel="stylesheet" href="../styles/board.css" />
+    <link rel="stylesheet" href="../styles/boardDialog.css" />
+    <script src="../../script/api.js"></script>
+    <script src="../../script/script.js"></script>
+    <script src="../../script/boardTemplates.js"></script>
+    <script src="../../script/board.js"></script>
+    <script src="../../script/boardDetail.js"></script>
+    <script src="../../script/boardMove.js"></script>
+  </head>
 
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Join | Board</title>
-  <link rel="icon" href="../../assets/icons/logoFavicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="../styles/fonts.css" />
-  <link rel="stylesheet" href="../styles/variables.css" />
-  <link rel="stylesheet" href="../styles/standard.css" />
-  <link rel="stylesheet" href="../styles/layout.css" />
-  <link rel="stylesheet" href="../styles/board.css" />
-  <link rel="stylesheet" href="../styles/boardDialog.css" />
-  <script src="../../script/api.js"></script>
-  <script src="../../script/script.js"></script>
-  <script src="../../script/boardTemplates.js"></script>
-  <script src="../../script/board.js"></script>
-</head>
-
-<body class="app" onload="
+  <body
+    class="app"
+    onload="
       initLayout();
       initBoard();
-    ">
-  <!-- Sidebar and header come from the shared templates (built by the team) -->
-  <div id="sidebarContainer" w3-include-html="../templates/sidebar.html"></div>
-  <div id="headerContainer" w3-include-html="../templates/header.html"></div>
+    "
+  >
+    <!-- Sidebar and header come from the shared templates (built by the team) -->
+    <div
+      id="sidebarContainer"
+      w3-include-html="../templates/sidebar.html"
+    ></div>
+    <div id="headerContainer" w3-include-html="../templates/header.html"></div>
 
-  <main class="board-page">
-    <div class="board-head">
-      <h1 class="board-title">Board</h1>
+    <main class="board-page">
+      <div class="board-head">
+        <h1 class="board-title">Board</h1>
 
-      <div class="board-actions">
-        <form class="search-box" role="search" onsubmit="return false;">
-          <label for="searchInput" class="visually-hidden">Find task</label>
-          <input id="searchInput" class="search-input" type="search" placeholder="Find Task" autocomplete="off"
-            oninput="searchTasks()" />
-          <span class="search-divider"></span>
-          <button class="search-button" type="submit" aria-label="Search tasks">
-            <img class="icon-adapt" src="../../assets/icons/search.svg" alt="" />
+        <div class="board-actions">
+          <form class="search-box" role="search" onsubmit="return false;">
+            <label for="searchInput" class="visually-hidden">Find task</label>
+            <input
+              id="searchInput"
+              class="search-input"
+              type="search"
+              placeholder="Find Task"
+              autocomplete="off"
+              oninput="searchTasks()"
+            />
+            <span class="search-divider"></span>
+            <button
+              class="search-button"
+              type="submit"
+              aria-label="Search tasks"
+            >
+              <img
+                class="icon-adapt"
+                src="../../assets/icons/search.svg"
+                alt=""
+              />
+            </button>
+          </form>
+
+          <button class="add-task-button" type="button" aria-label="Add task">
+            <span>Add task</span>
+            <img src="../../assets/icons/addWhite.svg" alt="" />
           </button>
-        </form>
+        </div>
+      </div>
 
-        <button class="add-task-button" type="button" aria-label="Add task">
-          <span>Add task</span>
-          <img src="../../assets/icons/addWhite.svg" alt="" />
+      <p id="searchEmptyMessage" class="search-empty" role="status" hidden>
+        No results found
+      </p>
+
+      <div class="board-columns">
+        <section class="board-column" aria-labelledby="toDoTitle">
+          <div class="column-head">
+            <h2 id="toDoTitle" class="column-title">To do</h2>
+            <button
+              class="column-add-button icon-adapt"
+              type="button"
+              aria-label="Add task to To do"
+            ></button>
+          </div>
+          <div
+            id="toDo"
+            class="column-list"
+            ondragover="allowDrop(event, 'toDo')"
+            ondragleave="handleDragLeave(event, 'toDo')"
+            ondrop="moveTo('toDo')"
+          ></div>
+        </section>
+
+        <section class="board-column" aria-labelledby="inProgressTitle">
+          <div class="column-head">
+            <h2 id="inProgressTitle" class="column-title">In progress</h2>
+            <button
+              class="column-add-button icon-adapt"
+              type="button"
+              aria-label="Add task to In progress"
+            ></button>
+          </div>
+          <div
+            id="inProgress"
+            class="column-list"
+            ondragover="allowDrop(event, 'inProgress')"
+            ondragleave="handleDragLeave(event, 'inProgress')"
+            ondrop="moveTo('inProgress')"
+          ></div>
+        </section>
+
+        <section class="board-column" aria-labelledby="awaitFeedbackTitle">
+          <div class="column-head">
+            <h2 id="awaitFeedbackTitle" class="column-title">Await feedback</h2>
+            <button
+              class="column-add-button icon-adapt"
+              type="button"
+              aria-label="Add task to Await feedback"
+            ></button>
+          </div>
+          <div
+            id="awaitFeedback"
+            class="column-list"
+            ondragover="allowDrop(event, 'awaitFeedback')"
+            ondragleave="handleDragLeave(event, 'awaitFeedback')"
+            ondrop="moveTo('awaitFeedback')"
+          ></div>
+        </section>
+
+        <section class="board-column" aria-labelledby="doneTitle">
+          <div class="column-head">
+            <h2 id="doneTitle" class="column-title">Done</h2>
+          </div>
+          <div
+            id="done"
+            class="column-list"
+            ondragover="allowDrop(event, 'done')"
+            ondragleave="handleDragLeave(event, 'done')"
+            ondrop="moveTo('done')"
+          ></div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Task detail overlay -->
+    <dialog
+      id="taskDialog"
+      class="board-dialog task-detail"
+      aria-labelledby="taskDetailTitle"
+      onclick="closeDialogOnBackdropClick(event)"
+    ></dialog>
+
+    <!-- Confirmation pop-up before a task is deleted -->
+    <dialog
+      id="confirmDialog"
+      class="board-dialog confirm-dialog"
+      aria-labelledby="confirmTitle"
+      aria-describedby="confirmText"
+      onclick="closeDialogOnBackdropClick(event)"
+    >
+      <h2 id="confirmTitle" class="confirm-title">Delete task?</h2>
+      <p id="confirmText" class="confirm-text"></p>
+      <div class="confirm-actions">
+        <button
+          class="button-secondary"
+          type="button"
+          onclick="closeDeleteConfirm()"
+        >
+          Cancel
+        </button>
+        <button class="button-primary" type="button" onclick="confirmDelete()">
+          Delete
         </button>
       </div>
-    </div>
+    </dialog>
 
-    <p id="searchEmptyMessage" class="search-empty" role="status" hidden>
-      No results found
-    </p>
-
-    <div class="board-columns">
-      <section class="board-column" aria-labelledby="toDoTitle">
-        <div class="column-head">
-          <h2 id="toDoTitle" class="column-title">To do</h2>
-          <button class="column-add-button icon-adapt" type="button" aria-label="Add task to To do"></button>
-        </div>
-        <div id="toDo" class="column-list" ondragover="allowDrop(event, 'toDo')"
-          ondragleave="handleDragLeave(event, 'toDo')" ondrop="moveTo('toDo')"></div>
-      </section>
-
-      <section class="board-column" aria-labelledby="inProgressTitle">
-        <div class="column-head">
-          <h2 id="inProgressTitle" class="column-title">In progress</h2>
-          <button class="column-add-button icon-adapt" type="button" aria-label="Add task to In progress"></button>
-        </div>
-        <div id="inProgress" class="column-list" ondragover="allowDrop(event, 'inProgress')"
-          ondragleave="handleDragLeave(event, 'inProgress')" ondrop="moveTo('inProgress')"></div>
-      </section>
-
-      <section class="board-column" aria-labelledby="awaitFeedbackTitle">
-        <div class="column-head">
-          <h2 id="awaitFeedbackTitle" class="column-title">Await feedback</h2>
-          <button class="column-add-button icon-adapt" type="button" aria-label="Add task to Await feedback"></button>
-        </div>
-        <div id="awaitFeedback" class="column-list" ondragover="allowDrop(event, 'awaitFeedback')"
-          ondragleave="handleDragLeave(event, 'awaitFeedback')" ondrop="moveTo('awaitFeedback')"></div>
-      </section>
-
-      <section class="board-column" aria-labelledby="doneTitle">
-        <div class="column-head">
-          <h2 id="doneTitle" class="column-title">Done</h2>
-        </div>
-        <div id="done" class="column-list" ondragover="allowDrop(event, 'done')"
-          ondragleave="handleDragLeave(event, 'done')" ondrop="moveTo('done')"></div>
-      </section>
-    </div>
-  </main>
-
-  <!-- Task detail overlay -->
-  <dialog id="taskDialog" class="board-dialog task-detail" aria-labelledby="taskDetailTitle"
-    onclick="closeDialogOnBackdropClick(event)"></dialog>
-
-  <!-- Confirmation pop-up before a task is deleted -->
-  <dialog id="confirmDialog" class="board-dialog confirm-dialog" aria-labelledby="confirmTitle"
-    aria-describedby="confirmText" onclick="closeDialogOnBackdropClick(event)">
-    <h2 id="confirmTitle" class="confirm-title">Delete task?</h2>
-    <p id="confirmText" class="confirm-text"></p>
-    <div class="confirm-actions">
-      <button class="button-secondary" type="button" onclick="closeDeleteConfirm()">
-        Cancel
+    <!-- Add task overlay: the form comes from the shared Add Task template -->
+    <dialog
+      id="addTaskDialog"
+      class="board-dialog add-task-dialog"
+      aria-label="Add task"
+      onclick="closeDialogOnBackdropClick(event)"
+    >
+      <button class="dialog-close" type="button" aria-label="Close add task">
+        <img class="icon-adapt" src="../../assets/icons/close.svg" alt="" />
       </button>
-      <button class="button-primary" type="button" onclick="confirmDelete()">
-        Delete
-      </button>
-    </div>
-  </dialog>
-
-  <!-- Add task overlay: the form comes from the shared Add Task template -->
-  <dialog id="addTaskDialog" class="board-dialog add-task-dialog" aria-label="Add task"
-    onclick="closeDialogOnBackdropClick(event)">
-    <button class="dialog-close" type="button" aria-label="Close add task">
-      <img class="icon-adapt" src="../../assets/icons/close.svg" alt="" />
-    </button>
-    <div id="addTaskFormContainer"></div>
-  </dialog>
-</body>
-
+      <div id="addTaskFormContainer"></div>
+    </dialog>
+  </body>
 </html>
