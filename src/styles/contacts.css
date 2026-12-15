@@ -12,7 +12,7 @@
 #overlay-add-contact,
 #overlay-edit-contact {
   width: min(1212px, 95vw);
-  height: 594px;
+  height: 592px;
   max-height: 95vh;
   margin: auto;
   padding: 0;
