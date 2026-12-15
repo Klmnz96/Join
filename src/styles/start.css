@@ -38,6 +38,16 @@ body {
   background-color: var(--color-main);
   color: var(--color-text-light);
 }
+.auth_button:hover {
+  background-color: var(--color-main-hover);
+  box-shadow: var(--shadow-button);
+}
+
+.auth_button:active {
+  background-color: var(--color-main-active);
+  box-shadow: none;
+}
+
 .sign_up_button {
   width: 90px;
   height: 50px;
@@ -103,6 +113,104 @@ body {
   font-size: var(--font-size-input);
 }
 
+.log_in_input_container {
+  position: relative;
+  display: flex;
+}
+
+.log_in_input:focus,
+.log_in_input:focus-visible {
+  outline: none;
+  border-color: var(--color-focus);
+}
+
+.log_in_input.email {
+  padding-right: 52px;
+  background-image: url("../../assets/icons/mail.svg");
+  background-repeat: no-repeat;
+  background-position: right 20px center;
+  background-size: 24px 24px;
+}
+
+.log_in_input.password {
+  padding-right: 52px;
+}
+
+.log_in_input.input_error,
+.log_in_input.input_error:focus {
+  border-color: var(--color-error);
+}
+
+.log_in_error_text {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  margin-top: 4px;
+  padding-left: 16px;
+  color: var(--color-error);
+  font-size: 14px;
+  line-height: 18px;
+}
+
+.log_in_lock_icon {
+  position: absolute;
+  top: 50%;
+  right: 24px;
+  width: 16px;
+  height: 21px;
+  transform: translateY(-50%);
+  color: var(--color-text-muted);
+  pointer-events: none;
+}
+
+.log_in_password_toggle {
+  position: absolute;
+  top: 50%;
+  right: 21px;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  width: 22px;
+  height: 20px;
+  padding: 0;
+  transform: translateY(-50%);
+  border: none;
+  background: none;
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+
+.log_in_input_container:focus-within .log_in_password_toggle,
+.log_in_input.password:not(:placeholder-shown) ~ .log_in_password_toggle {
+  display: flex;
+}
+
+.log_in_input_container:focus-within .log_in_lock_icon,
+.log_in_input.password:not(:placeholder-shown) ~ .log_in_lock_icon {
+  display: none;
+}
+
+.log_in_eye_closed_icon {
+  width: 22px;
+  height: 19px;
+  margin-top: 2.45px;
+}
+
+.log_in_eye_open_icon {
+  display: none;
+  width: 22px;
+  height: 15px;
+}
+
+.log_in_input.password[type="text"] ~ .log_in_password_toggle .log_in_eye_closed_icon {
+  display: none;
+}
+
+.log_in_input.password[type="text"] ~ .log_in_password_toggle .log_in_eye_open_icon {
+  display: block;
+}
+
 .log_in_button_container {
   display: flex;
   justify-content: center;
@@ -124,6 +232,16 @@ body {
   border-radius: 10px;
   border: 1px solid var(--color-main);
   background-color: var(--color-surface);
+}
+
+.guest_log_in_button:hover {
+  border-color: var(--color-main-hover);
+  box-shadow: inset 0 0 0 1px var(--color-main-hover), var(--shadow-button);
+}
+
+.guest_log_in_button:active {
+  border-color: var(--color-main-active);
+  box-shadow: none;
 }
 
 .footer_start_screen {

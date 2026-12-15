@@ -50,7 +50,7 @@
 }
 
 .search-input::placeholder {
-  color: var(--color-border);
+  color: var(--color-text-muted);
 }
 
 .search-divider {

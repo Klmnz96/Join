@@ -1,0 +1,80 @@
+.sign_up_card {
+  width: clamp(396px, calc(59.412vw + 141.718px), 598px);
+  padding: 48px 0;
+}
+
+.sign_up_card .card_title_container {
+  width: 100%;
+}
+
+.sign_up_title_row {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  width: 100%;
+  padding: 0 48px;
+}
+
+.back_button {
+  justify-self: start;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border-radius: 50%;
+  color: var(--color-accent);
+}
+
+.back_button_icon {
+  width: 21px;
+  height: 20px;
+}
+
+.log_in_input.name {
+  padding-right: 52px;
+  background-image: url("../../assets/icons/person.svg");
+  background-repeat: no-repeat;
+  background-position: right 20px center;
+  background-size: 24px 24px;
+}
+
+.sign_up_privacy_container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.sign_up_checkbox {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  appearance: none;
+  background-image: url("../../assets/icons/checkbox.svg");
+  background-repeat: no-repeat;
+  background-position: center;
+  cursor: pointer;
+}
+
+.sign_up_checkbox:checked {
+  background-image: url("../../assets/icons/checkboxChecked.svg");
+}
+
+.sign_up_privacy_text {
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+
+.sign_up_privacy_link {
+  color: var(--color-accent);
+}
+
+.sign_up_submit_button {
+  width: 126px;
+  height: 50px;
+  font-size: var(--font-size-button);
+}

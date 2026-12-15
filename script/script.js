@@ -119,6 +119,30 @@ function getInitials(name) {
 }
 
 /**
+ * Converts one color channel to its linear value (WCAG formula).
+ * @param {string} channel - Two hex digits, e.g. "ff".
+ * @returns {number} Value between 0 and 1.
+ */
+function getLinearChannel(channel) {
+  let value = parseInt(channel, 16) / 255;
+  return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+}
+
+/**
+ * Returns black or white, whichever is easier to read on the given color.
+ * @param {string} color - Background color, e.g. "#ff7a00".
+ * @returns {string} Text color, or "inherit" if the color is missing or invalid.
+ */
+function getTextColor(color) {
+  if (!/^#[0-9a-f]{6}$/i.test(color)) return "inherit";
+  let red = getLinearChannel(color.slice(1, 3));
+  let green = getLinearChannel(color.slice(3, 5));
+  let blue = getLinearChannel(color.slice(5, 7));
+  let luminance = 0.2126 * red + 0.7152 * green + 0.0722 * blue;
+  return luminance > 0.179 ? "#000000" : "#ffffff";
+}
+
+/**
  * Closes a dialog when the user clicks on the dark backdrop outside of it.
  * Clicks inside the dialog and keyboard clicks are ignored.
  * @param {MouseEvent} event - The click event on the dialog.
