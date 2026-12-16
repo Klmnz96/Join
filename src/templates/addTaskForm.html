@@ -5,7 +5,7 @@
                 <label for="taskTitle">Title<span class="required">*</span></label>
                 <input id="taskTitle" class="form-input" type="text" placeholder="Enter a title"
                     oninput="clearFieldError('taskTitle')" onblur="validateTitle()" />
-                <p id="taskTitleError" class="field-error"></p>
+                <p id="taskTitleError" class="field-error" aria-live="polite"></p>
             </div>
 
             <div class="form-field">
@@ -21,7 +21,7 @@
                         oninput="clearFieldError('taskDueDate')" onblur="validateDueDate()" />
                     <img class="input-icon icon-adapt" src="../../assets/icons/calendar.svg" alt="" />
                 </div>
-                <p id="taskDueDateError" class="field-error"></p>
+                <p id="taskDueDateError" class="field-error" aria-live="polite"></p>
             </div>
         </div>
 
@@ -69,7 +69,7 @@
                         <li class="dropdown-item" onclick="selectCategory('User Story')">User Story</li>
                     </ul>
                 </div>
-                <p id="taskCategoryError" class="field-error"></p>
+                <p id="taskCategoryError" class="field-error" aria-live="polite"></p>
             </div>
 
             <div class="form-field">
