@@ -102,10 +102,12 @@ body {
   display: flex;
   flex-direction: column;
   gap: 32px;
+  width: calc(100% - 48px);
+  max-width: 422px;
 }
 
 .log_in_input {
-  width: 422px;
+  width: 100%;
   height: 48px;
   padding: 0 16px;
   border-radius: 10px;
@@ -256,8 +258,57 @@ body {
   color: var(--color-text-muted);
 }
 
+@media (max-width: 768px) {
+  .header_start_screen {
+    display: contents;
+  }
+
+  .header_start_icon {
+    align-self: flex-start;
+    margin-top: clamp(38px, calc(7.6471vw + 5.2706px), 64px);
+    margin-left: clamp(38px, calc(11.471vw - 11.094px), 77px);
+  }
+
+  .header_start_content {
+    order: 1;
+    align-self: center;
+    margin-bottom: 24px;
+  }
+
+  .footer_start_screen {
+    order: 2;
+  }
+
+  .log_in_card {
+    height: auto;
+    padding: 48px 0;
+  }
+
+  .log_in_button_container {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .log_in_button,
+  .guest_log_in_button {
+    width: 180px;
+    height: 51px;
+    font-size: var(--font-size-body);
+  }
+}
+
 @media (max-width: 428px) {
+  .header_start_icon {
+    margin-top: clamp(24px, calc(12.963vw - 17.481px), 38px);
+    margin-left: clamp(24px, calc(12.963vw - 17.481px), 38px);
+  }
+
   .log_in_card {
     width: clamp(288px, calc(100vw - 32px), 396px);
+    padding: 32px 0;
+  }
+
+  .card_title {
+    font-size: 47px;
   }
 }
