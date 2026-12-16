@@ -11,6 +11,8 @@
     <link rel="stylesheet" href="../styles/layout.css" />
     <link rel="stylesheet" href="../styles/start.css" />
     <link rel="stylesheet" href="../styles/signUp.css" />
+
+    <script src="../../script/signUp.js" defer></script>
   </head>
   <body class="start_screen">
     <header class="header_start_screen">
@@ -18,7 +20,7 @@
         class="header_start_icon"
         src="../../assets/icons/logoFavicon.svg"
         alt="Join Logo"
-        onclick="location.href = '../../index.html'"
+        onclick="goBackToLogIn()"
       />
     </header>
     <main class="start_content">
@@ -28,7 +30,7 @@
             <button
               type="button"
               class="back_button"
-              onclick="location.href = '../../index.html'"
+              onclick="goBackToLogIn()"
               aria-label="Back to log in"
             >
               <svg

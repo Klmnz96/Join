@@ -1,6 +1,17 @@
 const logInEmailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 /**
+ * Skips the start animation and fades the page 
+ */
+function skipStartAnimationIfComingBack() {
+  if (sessionStorage.getItem("skipStartAnimation") !== "true") return;
+  sessionStorage.removeItem("skipStartAnimation");
+  document.documentElement.classList.add("start_animation_skipped", "page_fade_in");
+}
+
+skipStartAnimationIfComingBack();
+
+/**
  * Registers the event listeners of the login form.
  */
 function initLogIn() {

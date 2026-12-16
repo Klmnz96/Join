@@ -89,6 +89,24 @@ button:disabled {
   white-space: nowrap;
 }
 
+body {
+  transition: opacity 200ms ease-in-out;
+}
+
+body.page_fade_out {
+  opacity: 0;
+}
+
+.page_fade_in body {
+  animation: page_fade_in 200ms ease-in-out;
+}
+
+@keyframes page_fade_in {
+  from {
+    opacity: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
