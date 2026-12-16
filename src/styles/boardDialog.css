@@ -47,10 +47,11 @@
   height: 24px;
 }
 
+/* Close button in the top right corner, above the form */
 .add-task-dialog .dialog-close {
   position: absolute;
-  top: var(--space-xl);
-  right: 40px;
+  top: var(--space-xs);
+  right: var(--space-s);
 }
 
 .task-detail-title {
@@ -213,18 +214,41 @@
   color: var(--color-accent);
 }
 
-/* Dark mode: the pop-up is dark blue, so the buttons need other colors */
-[data-theme="dark"] .confirm-dialog .button-primary {
+/* Dark mode: the pop-ups are dark blue, so the buttons need other colors */
+[data-theme="dark"] .confirm-dialog .button-primary,
+[data-theme="dark"] .add-task-dialog .button-primary {
   background-color: var(--color-background);
 }
 
-[data-theme="dark"] .confirm-dialog .button-secondary {
+[data-theme="dark"] .confirm-dialog .button-secondary,
+[data-theme="dark"] .add-task-dialog .button-secondary {
   border-color: var(--color-text);
+}
+
+/* Hover of the secondary buttons: border, text and icon in blue, in both modes */
+.confirm-dialog .button-secondary:hover,
+.add-task-dialog .button-secondary:hover,
+[data-theme="dark"] .confirm-dialog .button-secondary:hover,
+[data-theme="dark"] .add-task-dialog .button-secondary:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+  box-shadow: var(--shadow-button);
+}
+
+/* The icon is an image, so it gets the blue color with a filter */
+.add-task-dialog .button-secondary:hover img {
+  filter: invert(55%) sepia(76%) saturate(1500%) hue-rotate(166deg)
+    brightness(95%);
 }
 
 @media (max-width: 800px) {
   .board-dialog {
     padding: var(--space-m) var(--space-s);
+  }
+
+  /* More space on top, so the close button does not cover the title field */
+  .add-task-dialog {
+    padding-top: var(--space-xl);
   }
 
   .task-detail-title {

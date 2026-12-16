@@ -35,6 +35,32 @@ function renderBoard() {
 }
 
 /**
+ * Opens the Add Task pop-up and loads the shared form into it.
+ * A new task gets the status of the column it was opened from.
+ * @param {string} status - Column id, e.g. "inProgress".
+ */
+async function openAddTaskDialog(status) {
+  await initAddTask("addTaskFormContainer", status, handleTaskCreated);
+  document.getElementById("addTaskDialog").showModal();
+}
+
+/**
+ * Closes the Add Task pop-up.
+ */
+function closeAddTaskDialog() {
+  document.getElementById("addTaskDialog").close();
+}
+
+/**
+ * Runs after a task was saved: closes the pop-up and loads the board again,
+ * so the new task is visible right away.
+ */
+async function handleTaskCreated() {
+  closeAddTaskDialog();
+  await initBoard();
+}
+
+/**
  * Renders all tasks with the given status into their column.
  * Shows a message if the column is empty.
  * @param {string} status - Column id, e.g. "toDo".

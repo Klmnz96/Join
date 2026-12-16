@@ -15,8 +15,13 @@
     <link rel="stylesheet" href="../styles/layout.css" />
     <link rel="stylesheet" href="../styles/board.css" />
     <link rel="stylesheet" href="../styles/boardDialog.css" />
+    <link rel="stylesheet" href="../styles/addTask.css" />
+    <link rel="stylesheet" href="../styles/toast.css" />
     <script src="../../script/api.js"></script>
     <script src="../../script/script.js"></script>
+    <script src="../../script/addTask.js"></script>
+    <script src="../../script/addTaskSubtasks.js"></script>
+    <script src="../../script/addTaskValidation.js"></script>
     <script src="../../script/boardTemplates.js"></script>
     <script src="../../script/board.js"></script>
     <script src="../../script/boardDetail.js"></script>
@@ -66,7 +71,12 @@
             </button>
           </form>
 
-          <button class="add-task-button" type="button" aria-label="Add task">
+          <button
+            class="add-task-button"
+            type="button"
+            aria-label="Add task"
+            onclick="openAddTaskDialog('toDo')"
+          >
             <span>Add task</span>
             <img src="../../assets/icons/addWhite.svg" alt="" />
           </button>
@@ -85,6 +95,7 @@
               class="column-add-button icon-adapt"
               type="button"
               aria-label="Add task to To do"
+              onclick="openAddTaskDialog('toDo')"
             ></button>
           </div>
           <div
@@ -103,6 +114,7 @@
               class="column-add-button icon-adapt"
               type="button"
               aria-label="Add task to In progress"
+              onclick="openAddTaskDialog('inProgress')"
             ></button>
           </div>
           <div
@@ -121,6 +133,7 @@
               class="column-add-button icon-adapt"
               type="button"
               aria-label="Add task to Await feedback"
+              onclick="openAddTaskDialog('awaitFeedback')"
             ></button>
           </div>
           <div
@@ -186,7 +199,12 @@
       aria-label="Add task"
       onclick="closeDialogOnBackdropClick(event)"
     >
-      <button class="dialog-close" type="button" aria-label="Close add task">
+      <button
+        class="dialog-close"
+        type="button"
+        aria-label="Close add task"
+        onclick="closeAddTaskDialog()"
+      >
         <img class="icon-adapt" src="../../assets/icons/close.svg" alt="" />
       </button>
       <div id="addTaskFormContainer"></div>

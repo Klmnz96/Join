@@ -363,3 +363,22 @@
     align-self: flex-start;
   }
 }
+
+/* Very small screens: icon below the text, so all three prio buttons fit in one row.
+   The form buttons go below each other with the same width, Create Task on top. */
+@media (max-width: 400px) {
+  .prio-button {
+    flex-direction: column;
+    gap: 4px;
+    padding: var(--space-xs) 4px;
+  }
+
+  .task-form-footer {
+    align-items: stretch;
+  }
+
+  .task-form-buttons {
+    flex-direction: column-reverse;
+    gap: var(--space-xs);
+  }
+}
