@@ -2,6 +2,8 @@
   margin: auto;
   max-height: 90vh;
   overflow-y: auto;
+  /* Scrolling at the end of the pop-up does not move the page behind it */
+  overscroll-behavior: contain;
   padding: var(--space-xl) 40px;
   background-color: var(--color-surface);
   color: var(--color-text);
