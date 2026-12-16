@@ -47,6 +47,11 @@
   height: 24px;
 }
 
+/* Edit mode: only the Ok button, no Clear */
+.add-task-dialog .edit-mode .button-secondary {
+  display: none;
+}
+
 /* Close button in the top right corner, above the form */
 .add-task-dialog .dialog-close {
   position: absolute;
