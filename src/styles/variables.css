@@ -96,6 +96,8 @@
 
 /* Dark mode: proposal, not part of the Figma design.*/
 [data-theme="dark"] {
+  /* Native parts (scrollbars, checkboxes) in dark colors too */
+  color-scheme: dark;
   --color-background: #1b222d;
   --color-surface: #2a3647;
   --color-summary-hover: #124658;
