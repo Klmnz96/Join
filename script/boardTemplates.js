@@ -91,7 +91,7 @@ function getTaskDetailTemplate(id, task, view) {
     <div class="task-detail-head">
       <span class="task-label ${view.labelClass}">${escapeHtml(task.category)}</span>
       <button class="dialog-close" type="button" aria-label="Close task details" onclick="closeTaskDetail()">
-        <img class="icon-adapt" src="../../assets/icons/close.svg" alt="" />
+        <img class="icon-adapt" src="../../assets/icons/close.svg" alt="" width="24" height="24" />
       </button>
     </div>
     <h2 id="taskDetailTitle" class="task-detail-title">${escapeHtml(task.title)}</h2>
@@ -112,11 +112,11 @@ function getTaskDetailTemplate(id, task, view) {
     </div>
     <div class="task-detail-actions">
       <button class="text-button" type="button" aria-label="Delete task" onclick="openDeleteConfirm('${id}')">
-        <img class="icon-adapt" src="../../assets/icons/delete.svg" alt="" />Delete
+        <img class="icon-adapt" src="../../assets/icons/delete.svg" alt="" width="24" height="24" />Delete
       </button>
       <span class="task-detail-divider"></span>
       <button class="text-button" type="button" aria-label="Edit task" onclick="openEditTask('${id}')">
-        <img class="icon-adapt" src="../../assets/icons/edit.svg" alt="" />Edit
+        <img class="icon-adapt" src="../../assets/icons/edit.svg" alt="" width="24" height="24" />Edit
       </button>
     </div>
   `;
@@ -169,5 +169,5 @@ function getDetailEmptyTemplate(text) {
  * @returns {string} HTML of the button text and icon.
  */
 function getEditOkButtonTemplate() {
-  return `Ok <img src="../../assets/icons/checkWhite.svg" alt="" />`;
+  return `Ok <img src="../../assets/icons/checkWhite.svg" alt="" width="24" height="24" />`;
 }
