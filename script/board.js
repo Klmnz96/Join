@@ -41,6 +41,7 @@ function renderBoard() {
  */
 async function openAddTaskDialog(status) {
   await initAddTask("addTaskFormContainer", status, handleTaskCreated);
+  document.getElementById("addTaskFormContainer").classList.remove("edit-mode");
   document.getElementById("addTaskDialog").showModal();
 }
 
