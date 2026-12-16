@@ -1,6 +1,7 @@
 .sign_up_card {
   width: clamp(396px, calc(59.412vw + 141.718px), 598px);
   padding: 48px 0;
+  gap: 32px;
 }
 
 .sign_up_card .card_title_container {
@@ -24,12 +25,27 @@
   height: 32px;
   padding: 0;
   border-radius: 50%;
-  color: var(--color-accent);
+  color: var(--color-main-hover);
+}
+
+.back_button:hover {
+  background-color: var(--color-background);
+}
+
+.back_button:active {
+  background-color: var(--color-main-active);
+  color: var(--color-text-light);
 }
 
 .back_button_icon {
   width: 21px;
   height: 20px;
+}
+
+.sign_up_form {
+  width: 100%;
+  max-width: none;
+  padding: 0 clamp(24px, calc(7.0588vw - 6.212px), 88px);
 }
 
 .log_in_input.name {
@@ -48,11 +64,17 @@
   gap: 8px;
 }
 
+.sign_up_privacy_container .log_in_error_text {
+  text-align: center;
+  padding-left: 0;
+}
+
 .sign_up_checkbox {
   flex-shrink: 0;
   width: 24px;
   height: 24px;
   margin: 0;
+  border-radius: 4px;
   appearance: none;
   background-image: url("../../assets/icons/checkbox.svg");
   background-repeat: no-repeat;
@@ -64,17 +86,79 @@
   background-image: url("../../assets/icons/checkboxChecked.svg");
 }
 
+.sign_up_checkbox:hover {
+  background-color: var(--color-icon-light);
+}
+
+.sign_up_checkbox:focus-visible {
+  outline-offset: 0;
+}
+
+[data-theme="dark"] .sign_up_checkbox {
+  filter: invert(1);
+}
+
 .sign_up_privacy_text {
   color: var(--color-text-muted);
   cursor: pointer;
 }
 
 .sign_up_privacy_link {
-  color: var(--color-accent);
+  color: var(--color-main-hover);
+}
+
+.sign_up_privacy_link:hover {
+  text-decoration: underline;
 }
 
 .sign_up_submit_button {
   width: 126px;
   height: 50px;
   font-size: var(--font-size-button);
+}
+
+.sign_up_success_dialog {
+  position: fixed;
+  inset: auto 0 0;
+  margin: 0 auto;
+  padding: 24px 40px;
+  border: none;
+  border-radius: 20px;
+  background-color: var(--color-main);
+  color: var(--color-text-light);
+  font-size: 20px;
+  box-shadow: var(--shadow-button);
+}
+
+.sign_up_success_dialog[open] {
+  animation: slideInSuccessDialog 300ms ease-out forwards;
+}
+
+.sign_up_success_dialog::backdrop {
+  background-color: rgba(0, 0, 0, 0.2);
+}
+
+@keyframes slideInSuccessDialog {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(calc(-50vh + 50%));
+  }
+}
+
+@media (max-width: 428px) {
+  .sign_up_card {
+    width: clamp(288px, calc(100vw - 32px), 396px);
+    padding: 32px 0;
+    gap: 24px;
+  }
+
+  .sign_up_title_row {
+    padding: 0 24px;
+  }
+
+  .sign_up_privacy_text {
+    font-size: 14px;
+  }
 }
