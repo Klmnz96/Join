@@ -40,6 +40,7 @@ function resetState() {
   selectedContacts = [];
   addTaskSubtasks = [];
   editingSubtask = -1;
+  allowedPastDate = "";
 }
 
 /**

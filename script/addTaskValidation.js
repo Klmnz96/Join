@@ -1,3 +1,5 @@
+let allowedPastDate = "";
+
 /**
  * Shows an error below a field and marks the input.
  * @param {string} id - Base ID of the field.
@@ -55,6 +57,7 @@ function parseDate(text) {
 
 /**
  * Checks the due date: required, valid and not in the past.
+ * When editing, the unchanged old date is allowed (allowedPastDate).
  * @returns {boolean} True if valid.
  */
 function validateDueDate() {
@@ -64,7 +67,7 @@ function validateDueDate() {
   today.setHours(0, 0, 0, 0);
   if (!text.trim()) return failField("taskDueDate", "This field is required");
   if (!date) return failField("taskDueDate", "Use the format dd/mm/yyyy");
-  if (date < today)
+  if (date < today && text.trim() !== allowedPastDate)
     return failField("taskDueDate", "Date must not be in the past");
   return true;
 }
