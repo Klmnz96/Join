@@ -115,7 +115,7 @@ function getTaskDetailTemplate(id, task, view) {
         <img class="icon-adapt" src="../../assets/icons/delete.svg" alt="" />Delete
       </button>
       <span class="task-detail-divider"></span>
-      <button class="text-button" type="button" aria-label="Edit task">
+      <button class="text-button" type="button" aria-label="Edit task" onclick="openEditTask('${id}')">
         <img class="icon-adapt" src="../../assets/icons/edit.svg" alt="" />Edit
       </button>
     </div>
@@ -162,4 +162,12 @@ function getDetailSubtaskTemplate(taskId, subtaskId, title, checked) {
  */
 function getDetailEmptyTemplate(text) {
   return `<li>${text}</li>`;
+}
+
+/**
+ * Returns the content of the save button in edit mode.
+ * @returns {string} HTML of the button text and icon.
+ */
+function getEditOkButtonTemplate() {
+  return `Ok <img src="../../assets/icons/checkWhite.svg" alt="" />`;
 }
