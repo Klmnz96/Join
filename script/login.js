@@ -1,12 +1,17 @@
-const logInEmailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const logInInputIds = ["email", "password"];
+const logInButtons = [".log_in_button", ".guest_log_in_button"];
+const summaryPage = "src/htmls/summary.html";
 
 /**
- * Skips the start animation and fades the page 
+ * Skips the start animation and fades the page
  */
 function skipStartAnimationIfComingBack() {
   if (sessionStorage.getItem("skipStartAnimation") !== "true") return;
   sessionStorage.removeItem("skipStartAnimation");
-  document.documentElement.classList.add("start_animation_skipped", "page_fade_in");
+  document.documentElement.classList.add(
+    "start_animation_skipped",
+    "page_fade_in",
+  );
 }
 
 skipStartAnimationIfComingBack();
@@ -16,32 +21,68 @@ skipStartAnimationIfComingBack();
  */
 function initLogIn() {
   document.querySelector(".log_in_button").addEventListener("click", logIn);
-  for (let inputId of ["email", "password"]) {
+  document
+    .querySelector(".guest_log_in_button")
+    .addEventListener("click", guestLogIn);
+  for (let inputId of logInInputIds) {
     let input = document.getElementById(inputId);
-    input.addEventListener("input", () => resetLogInError(inputId));
-    input.addEventListener("keydown", handleLogInEnterKey);
+    input.addEventListener("input", () => resetInputError(inputId));
+    input.addEventListener("keydown", (event) => runOnEnter(event, logIn));
   }
 }
 
 /**
- * Starts the login when Enter is pressed in an input.
- * @param {KeyboardEvent} event - The keydown event.
+ * Checks the inputs, looks up the user and logs in if email and password match.
+ * @returns {Promise<void>}
  */
-function handleLogInEnterKey(event) {
-  if (event.key === "Enter") {
-    event.preventDefault();
-    logIn();
-  }
-}
-
-/**
- * Checks the inputs when the user clicks "Log In" and shows the errors.
- */
-function logIn() {
-  resetLogInErrors();
+async function logIn() {
+  resetInputErrors(logInInputIds);
   let email = document.getElementById("email").value.trim().toLowerCase();
   let password = document.getElementById("password").value;
   if (!checkIfLogInInputsAreValid(email, password)) return;
+  setButtonsDisabled(logInButtons, true);
+  try {
+    let user = await findUserByEmail(email);
+    handleLogInResult(user, password);
+  } catch (error) {
+    showInputError("password", connectionErrorText);
+  } finally {
+    setButtonsDisabled(logInButtons, false);
+  }
+}
+
+/**
+ * Logs in the user if the password matches. Shows an error otherwise.
+ * @param {Object|null} user - The found user, or null if no user has this email.
+ * @param {string} password - The entered password.
+ */
+function handleLogInResult(user, password) {
+  if (!user || user.password !== password) {
+    document.getElementById("email").classList.add("input_error");
+    showInputError(
+      "password",
+      "Check your email and password. Please try again.",
+    );
+    return;
+  }
+  startSession(user.name);
+}
+
+/**
+ * Logs in as guest. The summary greets a guest without a name.
+ */
+function guestLogIn() {
+  startSession(null);
+}
+
+/**
+ * Saves the user name for this browser tab and opens the summary.
+ * @param {string|null} name - The name of the user, or null for a guest.
+ */
+function startSession(name) {
+  sessionStorage.clear();
+  if (name) sessionStorage.setItem("userName", name);
+  location.href = summaryPage;
 }
 
 /**
@@ -51,9 +92,9 @@ function logIn() {
  * @returns {boolean} True if both inputs are valid.
  */
 function checkIfLogInInputsAreValid(email, password) {
-  let isEmailValid = checkIfLogInEmailIsValid(email);
+  let isEmailOk = checkIfLogInEmailIsValid(email);
   let isPasswordFilled = checkIfLogInPasswordIsFilled(password);
-  return isEmailValid && isPasswordFilled;
+  return isEmailOk && isPasswordFilled;
 }
 
 /**
@@ -63,11 +104,11 @@ function checkIfLogInInputsAreValid(email, password) {
  */
 function checkIfLogInEmailIsValid(email) {
   if (email === "") {
-    showLogInError("email", "Please enter your email");
+    showInputError("email", "Please enter your email");
     return false;
   }
-  if (!logInEmailRegex.test(email)) {
-    showLogInError("email", "Please enter a valid email");
+  if (!isEmailValid(email)) {
+    showInputError("email", "Please enter a valid email");
     return false;
   }
   return true;
@@ -80,53 +121,10 @@ function checkIfLogInEmailIsValid(email) {
  */
 function checkIfLogInPasswordIsFilled(password) {
   if (password === "") {
-    showLogInError("password", "Please enter your password");
+    showInputError("password", "Please enter your password");
     return false;
   }
   return true;
-}
-
-/**
- * Shows or hides the password in the given input field.
- * @param {string} inputId - The id of the password input.
- * @param {HTMLButtonElement} toggleButton - The eye button that was clicked.
- */
-function togglePasswordVisibility(inputId, toggleButton) {
-  let input = document.getElementById(inputId);
-  let isHidden = input.type === "password";
-  input.type = isHidden ? "text" : "password";
-  toggleButton.setAttribute("aria-label", isHidden ? "Hide password" : "Show password");
-}
-
-/**
- * Marks an input as invalid and shows the error text below it.
- * @param {string} inputId - "email" or "password".
- * @param {string} text - The error text.
- */
-function showLogInError(inputId, text) {
-  let input = document.getElementById(inputId);
-  input.classList.add("input_error");
-  input.setAttribute("aria-invalid", "true");
-  document.getElementById(inputId + "ErrorText").textContent = text;
-}
-
-/**
- * Removes the error mark and the error text of one input.
- * @param {string} inputId - "email" or "password".
- */
-function resetLogInError(inputId) {
-  let input = document.getElementById(inputId);
-  input.classList.remove("input_error");
-  input.removeAttribute("aria-invalid");
-  document.getElementById(inputId + "ErrorText").textContent = "";
-}
-
-/**
- * Removes the error marks and the error texts from the login form.
- */
-function resetLogInErrors() {
-  resetLogInError("email");
-  resetLogInError("password");
 }
 
 document.addEventListener("DOMContentLoaded", initLogIn);
