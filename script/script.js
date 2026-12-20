@@ -32,6 +32,7 @@ function getCurrentPage() {
  */
 function setActiveLink() {
   let page = getCurrentPage();
+  if (page === "contactDetails") page = "contacts";
   let links = document.querySelectorAll(`[data-page="${page}"]`);
   for (let link of links) {
     link.classList.add("active");

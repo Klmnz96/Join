@@ -12,23 +12,35 @@ async function renderContacts() {
   const container = document.getElementById("contacts-list-contact");
   if (!container) return;
   try {
-    const data = await loadData("contacts");
-    const contacts = sortContactsByName(toContactArray(data));
-    contactList = contacts;
-    showContacts(container, contacts);
-    if (contacts.length) {
-      const nextSelectedId = contacts.some((contact) => contact.id === selectedContactId)
-        ? selectedContactId
-        : contacts[0].id;
-      showContactDetails(nextSelectedId);
-    } else {
-      selectedContactId = null;
-      clearContactDetails();
-    }
+    await loadContactData(container);
   } catch (error) {
     console.error("Kontakte konnten nicht geladen werden:", error);
     showLoadError(container);
   }
+}
+
+/** Lädt die Kontaktdaten und aktualisiert die Kontaktliste. */
+async function loadContactData(container) {
+  const data = await loadData("contacts");
+  contactList = sortContactsByName(toContactArray(data));
+  renderContactList(container);
+}
+
+/** Rendert die Liste und synchronisiert die ausgewählte Detailansicht. */
+function renderContactList(container) {
+  showContacts(container, contactList);
+  updateSelectedContact();
+}
+
+/** Behält die Auswahl bei oder wählt den ersten verfügbaren Kontakt. */
+function updateSelectedContact() {
+  if (!contactList.length) {
+    selectedContactId = null;
+    clearContactDetails();
+    return;
+  }
+  const isSelected = contactList.some((contact) => contact.id === selectedContactId);
+  showContactDetails(isSelected ? selectedContactId : contactList[0].id);
 }
 
 /** Wandelt die Firebase-Daten in eine Liste um (ID wird Eigenschaft). */
@@ -96,9 +108,18 @@ function createContactCard(contact) {
   const card = document.createElement("div");
   card.className = "contact-card";
   card.dataset.id = contact.id;
-  card.onclick = () => showContactDetails(contact.id);
+  card.onclick = () => handleContactCardClick(contact.id);
   card.append(createAvatar(contact), info);
   return card;
+}
+
+/** Öffnet Kontaktdetails mobil als eigene Seite, sonst im Detailbereich. */
+function handleContactCardClick(id) {
+  if (window.matchMedia("(max-width: 800px)").matches) {
+    window.location.href = `contactDetails.html?id=${encodeURIComponent(id)}`;
+    return;
+  }
+  showContactDetails(id);
 }
 
 /** Zeigt die Detailansicht für einen ausgewählten Kontakt. */
@@ -106,49 +127,154 @@ function showContactDetails(id) {
   const contact = contactList.find((entry) => entry.id === id);
   if (!contact) return;
   selectedContactId = id;
+  updateActiveContactCard(id);
+  renderContactDetails(contact);
+}
 
-  document.querySelectorAll(".contact-card").forEach((card) => {
+/** Markiert die aktuell ausgewählte Kontaktkarte. */
+function updateActiveContactCard(id) {
+  const cards = /** @type {NodeListOf<HTMLElement>} */ (
+    document.querySelectorAll(".contact-card")
+  );
+  cards.forEach((card) => {
     card.classList.toggle("contact-card-active", card.dataset.id === id);
   });
+}
 
+/** Baut den Detailbereich für den ausgewählten Kontakt auf. */
+function renderContactDetails(contact) {
   const details = document.getElementById("contact-details-container");
   const header = details.querySelector(".contact-details-header");
   details.querySelectorAll(".contact-detail-content").forEach((element) => element.remove());
+  const content = createContactDetails(contact);
+  header.after(content);
+  moveContactActionsToMenu(content);
+}
 
+/** Verschiebt die Aktionen in das mobile Aktionsmenü, wenn vorhanden. */
+function moveContactActionsToMenu(content) {
+  const menu = document.getElementById("contact-detail-action-menu");
+  const actions = content.querySelector(".contact-detail-actions");
+  if (menu && actions) menu.replaceChildren(actions);
+}
+
+/** Lädt den angefragten Kontakt für die separate Detailseite. */
+async function renderContactDetailsPage() {
+  const id = new URLSearchParams(window.location.search).get("id");
+  try {
+    await loadContactDetails(id);
+  } catch (error) {
+    console.error("Kontaktdetails konnten nicht geladen werden:", error);
+    showContactDetailsMessage("Contact could not be loaded.");
+  }
+}
+
+/** Holt den Kontakt und zeigt seine Details oder einen Hinweis an. */
+async function loadContactDetails(id) {
+  const data = await loadData("contacts");
+  contactList = sortContactsByName(toContactArray(data));
+  const contact = contactList.find((entry) => entry.id === id);
+  if (!contact) return showContactDetailsMessage("Contact not found.");
+  showContactDetails(contact.id);
+}
+
+/** Zeigt einen Hinweis im Detailbereich an. */
+function showContactDetailsMessage(message) {
+  const details = document.getElementById("contact-details-container");
+  details.querySelectorAll(".contact-detail-content").forEach((element) => element.remove());
+  details.querySelectorAll(".contact-detail-message").forEach((element) => element.remove());
+  const notice = createTextElement("p", message);
+  notice.className = "contact-detail-message";
+  details.querySelector(".contact-details-header").after(notice);
+  closeContactActions();
+}
+
+/** Öffnet oder schließt das Aktionsmenü der separaten Detailseite. */
+function toggleContactActions() {
+  const menu = document.getElementById("contact-detail-action-menu");
+  const button = document.getElementById("contact-detail-action-toggle");
+  menu.hidden = !menu.hidden;
+  button.setAttribute("aria-expanded", String(!menu.hidden));
+}
+
+/** Schließt das mobile Aktionsmenü, falls die Detailseite es enthält. */
+function closeContactActions() {
+  const menu = document.getElementById("contact-detail-action-menu");
+  const button = document.getElementById("contact-detail-action-toggle");
+  if (!menu || !button) return;
+  menu.hidden = true;
+  button.setAttribute("aria-expanded", "false");
+}
+
+/** Aktualisiert nach dem Speichern die aktuelle Kontaktansicht. */
+async function refreshContactView() {
+  if (document.getElementById("contacts-list-contact")) {
+    await renderContacts();
+    return;
+  }
+  await renderContactDetailsPage();
+}
+
+/** Erstellt den Inhalt der Kontakt-Detailansicht. */
+function createContactDetails(contact) {
   const content = document.createElement("div");
   content.className = "contact-detail-content";
+  content.append(
+    createContactProfile(contact),
+    createContactInformation(),
+    createContactData(contact)
+  );
+  return content;
+}
 
+/** Erstellt Avatar, Namen und Aktionen des Kontaktprofils. */
+function createContactProfile(contact) {
   const profile = document.createElement("div");
   profile.className = "contact-detail-profile";
-
   const avatar = createAvatar(contact);
   avatar.className = "contact-detail-avatar";
-
   const nameBlock = document.createElement("div");
   nameBlock.className = "contact-detail-name-block";
   nameBlock.append(createTextElement("h2", contact.name));
+  nameBlock.append(createContactActions(contact.id));
+  profile.append(avatar, nameBlock);
+  return profile;
+}
 
+/** Erstellt die Aktionen des Kontaktprofils. */
+function createContactActions(id) {
   const actions = document.createElement("div");
   actions.className = "contact-detail-actions";
+  actions.append(
+    createContactAction("Edit", "edit.svg", () => openEditContactDialog(id)),
+    createContactAction("Delete", "delete.svg", () => deleteContact(id))
+  );
+  return actions;
+}
 
-  actions.innerHTML = `
-    <button type="button" class="contact-detail-action" onclick="openEditContactDialog('${id}')">
-      <img src="../../assets/icons/edit.svg" alt="" />
-      <span>Edit</span>
-    </button>
-    <button type="button" class="contact-detail-action" onclick="deleteContact('${id}')">
-      <img src="../../assets/icons/delete.svg" alt="" />
-      <span>Delete</span>
-    </button>
-  `;
+/** Erstellt eine Kontaktaktion mit Icon und Event-Listener. */
+function createContactAction(label, icon, onClick) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "contact-detail-action";
+  const image = document.createElement("img");
+  image.src = `../../assets/icons/${icon}`;
+  image.alt = "";
+  button.append(image, createTextElement("span", label));
+  button.addEventListener("click", onClick);
+  return button;
+}
 
-  nameBlock.append(actions);
-  profile.append(avatar, nameBlock);
-
+/** Erstellt die Überschrift des Kontaktinformationsbereichs. */
+function createContactInformation() {
   const information = document.createElement("h3");
   information.className = "contact-detail-information";
   information.textContent = "Contact Information";
+  return information;
+}
 
+/** Erstellt E-Mail- und Telefoninformationen für einen Kontakt. */
+function createContactData(contact) {
   const data = document.createElement("div");
   data.className = "contact-detail-data";
   data.innerHTML = `
@@ -161,9 +287,7 @@ function showContactDetails(id) {
       <a href="tel:${escapeAttribute(contact.phone)}">${escapeHtml(contact.phone)}</a>
     </div>
   `;
-
-  content.append(profile, information, data);
-  header.after(content);
+  return data;
 }
 
 /** Entfernt die Detailansicht, wenn keine Kontakte vorhanden sind. */
@@ -186,12 +310,17 @@ function escapeAttribute(value = "") {
 
 /** Löscht einen Kontakt und aktualisiert Liste und Detailansicht. */
 async function deleteContact(id) {
+  closeContactActions();
   try {
     await deleteData("contacts/" + id);
-    if (document.getElementById("overlay-edit-contact").open) {
+    if (getContactDialog("overlay-edit-contact").open) {
       closeEditContactDialog();
     }
-    await renderContacts();
+    if (document.getElementById("contacts-list-contact")) {
+      await renderContacts();
+      return;
+    }
+    window.location.href = "contacts.html";
   } catch (error) {
     console.error("Kontakt konnte nicht gelöscht werden:", error);
   }
@@ -222,27 +351,43 @@ function showLoadError(container) {
 
 /**
  * Liest die Formularwerte eines Dialogs aus.
- * @param {string} prefix - "add" oder "edit", passend zu den Input-IDs.
+ * @param {string} prefix - Präfix der Feld-IDs (z. B. "add" oder "edit").
+ * @returns {{name: string, email: string, phone: string}}
  */
 function getContactFormData(prefix) {
   return {
-    name: document.getElementById(prefix + "ContactName").value.trim(),
-    email: document.getElementById(prefix + "ContactEmail").value.trim(),
-    phone: document.getElementById(prefix + "ContactPhone").value.trim(),
+    name: getContactInput(prefix + "ContactName").value.trim(),
+    email: getContactInput(prefix + "ContactEmail").value.trim(),
+    phone: getContactInput(prefix + "ContactPhone").value.trim(),
   };
+}
+
+/** Gibt ein Kontaktformular als typisiertes HTML-Formularelement zurück. */
+function getContactForm(id) {
+  return /** @type {HTMLFormElement} */ (document.getElementById(id));
+}
+
+/** Gibt einen Kontaktdialog als typisiertes Dialogelement zurück. */
+function getContactDialog(id) {
+  return /** @type {HTMLDialogElement} */ (document.getElementById(id));
+}
+
+/** Gibt ein Kontakteingabefeld als typisiertes Eingabeelement zurück. */
+function getContactInput(id) {
+  return /** @type {HTMLInputElement} */ (document.getElementById(id));
 }
 
 /* ---------- Dialog "Add contact" ---------- */
 
 /** Öffnet den Dialog "Add contact" mit leerem Formular. */
 function openAddContactDialog() {
-  document.getElementById("addContactForm").reset();
-  document.getElementById("overlay-add-contact").showModal();
+  getContactForm("addContactForm").reset();
+  getContactDialog("overlay-add-contact").showModal();
 }
 
 /** Schließt den Dialog "Add contact". */
 function closeAddContactDialog() {
-  document.getElementById("overlay-add-contact").close();
+  getContactDialog("overlay-add-contact").close();
 }
 
 /** Speichert den neuen Kontakt in Firebase und lädt die Liste neu. */
@@ -264,22 +409,23 @@ async function addContact(event) {
  * @param {string} id - ID des Kontakts aus Firebase.
  */
 function openEditContactDialog(id) {
+  closeContactActions();
   const contact = contactList.find((entry) => entry.id === id);
   if (!contact) return;
   editingContactId = id;
-  document.getElementById("editContactName").value = contact.name ?? "";
-  document.getElementById("editContactEmail").value = contact.email ?? "";
-  document.getElementById("editContactPhone").value = contact.phone ?? "";
+  getContactInput("editContactName").value = contact.name ?? "";
+  getContactInput("editContactEmail").value = contact.email ?? "";
+  getContactInput("editContactPhone").value = contact.phone ?? "";
   const avatar = document.getElementById("editContactAvatar");
   avatar.textContent = getInitials(contact.name);
   avatar.style.backgroundColor = getFirebaseAvatarColor(contact.color);
-  document.getElementById("overlay-edit-contact").showModal();
+  getContactDialog("overlay-edit-contact").showModal();
 }
 
 /** Schließt den Dialog "Edit contact". */
 function closeEditContactDialog() {
   editingContactId = null;
-  document.getElementById("overlay-edit-contact").close();
+  getContactDialog("overlay-edit-contact").close();
 }
 
 /** Speichert die Änderungen am Kontakt und lädt die Liste neu. */
@@ -291,7 +437,7 @@ async function editContact(event) {
   try {
     await putData("contacts/" + id, { ...oldData, ...getContactFormData("edit") });
     closeEditContactDialog();
-    await renderContacts();
+    await refreshContactView();
   } catch (error) {
     console.error("Kontakt konnte nicht geändert werden:", error);
   }
