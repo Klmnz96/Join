@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Join | Contact details</title>
+    <link
+      rel="icon"
+      href="../../assets/icons/logoFavicon.svg"
+      type="image/svg+xml"
+    />
+    <link rel="stylesheet" href="../styles/fonts.css" />
+    <link rel="stylesheet" href="../styles/variables.css" />
+    <link rel="stylesheet" href="../styles/standard.css" />
+    <link rel="stylesheet" href="../styles/layout.css" />
+    <link rel="stylesheet" href="../styles/contacts.css" />
+    <link rel="stylesheet" href="../styles/contactDetails.css" />
+    <script src="../../script/api.js"></script>
+    <script src="../../script/script.js"></script>
+    <script src="../../script/contacts.js"></script>
+  </head>
+  <body class="app" onload="initLayout(); renderContactDetailsPage()">
+    <div
+      id="sidebarContainer"
+      w3-include-html="../templates/sidebar.html"
+    ></div>
+    <div id="headerContainer" w3-include-html="../templates/header.html"></div>
+
+    <main id="contact-detail-page">
+      <article id="contact-details-container" aria-live="polite">
+        <header class="contact-details-header contact-detail-page-header">
+          <div class="contact-detail-page-heading">
+            <h1 id="contact-title">Contacts</h1>
+            <div class="seperator" aria-hidden="true"></div>
+            <p class="headline-txt">Better with a team</p>
+          </div>
+          <a class="contact-detail-back" href="contacts.html" aria-label="Back to contacts">
+            <img src="../../assets/icons/arrowLeft.svg" alt="" />
+          </a>
+        </header>
+      </article>
+
+      <div
+        id="contact-detail-action-menu"
+        class="contact-detail-action-menu"
+        aria-label="Contact actions"
+        hidden
+      ></div>
+      <button
+        id="contact-detail-action-toggle"
+        class="contact-detail-action-toggle"
+        type="button"
+        aria-label="Open contact actions"
+        aria-controls="contact-detail-action-menu"
+        aria-expanded="false"
+        onclick="toggleContactActions()"
+      >
+        <img src="../../assets/icons/Menu%20Contact%20options.png" alt="" />
+      </button>
+    </main>
+
+    <dialog id="overlay-edit-contact">
+      <div class="overlay-edit-contact-container">
+        <div class="overlay-edit-contact-header">
+          <img src="../../assets/img/logoWhite.svg" alt="Join Logo" />
+          <h2 class="overlay-edit-contact-title">Edit contact</h2>
+          <div class="overlay-edit-contact-line"></div>
+        </div>
+        <div class="overlay-edit-contact-body">
+          <button
+            type="button"
+            class="overlay-edit-contact-close"
+            aria-label="Close dialog"
+            onclick="closeEditContactDialog()"
+          >
+            <img src="../../assets/icons/close.svg" alt="" />
+          </button>
+          <div id="editContactAvatar" class="overlay-edit-contact-avatar"></div>
+          <form id="editContactForm" onsubmit="editContact(event)">
+            <label class="overlay-edit-contact-field">
+              <input type="text" id="editContactName" name="name" placeholder="Name" required />
+              <img src="../../assets/icons/person.svg" alt="" />
+            </label>
+            <label class="overlay-edit-contact-field">
+              <input type="email" id="editContactEmail" name="email" placeholder="Email" required />
+              <img src="../../assets/icons/mail.svg" alt="" />
+            </label>
+            <label class="overlay-edit-contact-field">
+              <input type="tel" id="editContactPhone" name="phone" placeholder="Phone" required />
+              <img src="../../assets/icons/phone.svg" alt="" />
+            </label>
+            <div class="overlay-edit-contact-buttons">
+              <button type="button" id="btn-cancel-edit-contact" onclick="closeEditContactDialog()">
+                Cancel
+              </button>
+              <button type="submit" id="btn-submit-edit-contact">
+                Save <img src="../../assets/icons/checkWhite.svg" alt="" />
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </dialog>
+  </body>
+</html>
