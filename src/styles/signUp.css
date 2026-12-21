@@ -37,6 +37,19 @@
   color: var(--color-text-light);
 }
 
+[data-theme="dark"] .back_button {
+  color: var(--color-accent);
+}
+
+[data-theme="dark"] .back_button:hover {
+  background-color: var(--color-background);
+}
+
+[data-theme="dark"] .back_button:active {
+  background-color: var(--color-accent);
+  color: var(--color-text-light);
+}
+
 .back_button_icon {
   width: 21px;
   height: 20px;
@@ -105,6 +118,10 @@
 
 .sign_up_privacy_link {
   color: var(--color-main-hover);
+}
+
+[data-theme="dark"] .sign_up_privacy_link {
+  color: var(--color-accent);
 }
 
 .sign_up_privacy_link:hover {

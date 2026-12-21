@@ -252,6 +252,37 @@ body {
   box-shadow: none;
 }
 
+/* Dark mode: the card has the same color as the main buttons */
+[data-theme="dark"] .auth_button {
+  background-color: var(--color-background);
+}
+
+/* The header button sits on the page background, so it gets the card color and a border */
+[data-theme="dark"] .sign_up_button {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+}
+
+[data-theme="dark"] .auth_button:hover {
+  background-color: var(--color-main-hover);
+}
+
+[data-theme="dark"] .guest_log_in_button {
+  border-color: var(--color-text);
+}
+
+[data-theme="dark"] .guest_log_in_button:hover {
+  border-color: var(--color-accent);
+  box-shadow: inset 0 0 0 1px var(--color-accent), var(--shadow-button);
+  color: var(--color-accent);
+}
+
+[data-theme="dark"] .guest_log_in_button:active {
+  border-color: var(--color-text-muted);
+  box-shadow: none;
+  color: var(--color-text);
+}
+
 .footer_start_screen {
   width: 100%;
   display: flex;
