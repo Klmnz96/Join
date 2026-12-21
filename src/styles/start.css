@@ -306,7 +306,21 @@ body {
 }
 
 .footer_link {
+  display: inline-block;
   color: var(--color-text-muted);
+  transition:
+    color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.footer_link:hover {
+  color: var(--color-main-hover);
+  font-weight: var(--font-weight-bold);
+  transform: scale(1.1);
+}
+
+[data-theme="dark"] .footer_link:hover {
+  color: var(--color-text);
 }
 
 @media (max-width: 768px) {
