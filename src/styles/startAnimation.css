@@ -25,6 +25,10 @@
   fill: var(--color-main);
 }
 
+[data-theme="dark"] .start_logo_dark {
+  fill: var(--color-text-light);
+}
+
 .start_logo_blue {
   fill: var(--color-accent);
 }

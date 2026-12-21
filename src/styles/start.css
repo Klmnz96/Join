@@ -15,8 +15,22 @@ body {
 }
 
 .header_start_icon {
+  display: block;
   width: clamp(64px, calc(10.588vw + 18.682px), 100px);
+  height: auto;
   cursor: pointer;
+}
+
+.header_logo_dark {
+  fill: var(--color-main);
+}
+
+.header_logo_blue {
+  fill: var(--color-accent);
+}
+
+[data-theme="dark"] .header_logo_dark {
+  fill: var(--color-text-light);
 }
 
 .header_start_content {
