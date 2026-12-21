@@ -81,6 +81,7 @@ function guestLogIn() {
  */
 function startSession(name) {
   sessionStorage.clear();
+  sessionStorage.setItem("loggedIn", "true");
   if (name) sessionStorage.setItem("userName", name);
   location.href = summaryPage;
 }

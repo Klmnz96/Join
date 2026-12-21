@@ -1,9 +1,50 @@
-/**
- * Loads the layout parts (sidebar, header) and marks the current page in the menu.
- */
+/** Pages that can be opened without logging in. "" is the start page (index.html). */
+const publicPages = ["", "index", "signUpPage", "legalNotice", "privacyPolicy"];
+
 async function initLayout() {
   await includeHTML();
   setActiveLink();
+  renderUserInitials();
+  if (!isLoggedIn()) showLoggedOutLayout();
+}
+
+/**
+ * Checks whether a user or a guest is logged in in this browser tab.
+ * @returns {boolean} True if somebody is logged in.
+ */
+function isLoggedIn() {
+  return sessionStorage.getItem("loggedIn") === "true";
+}
+
+/**
+ * Sends the user to the log in page if the current page needs a login.
+ * Runs in the head, before the page is shown.
+ */
+function protectPage() {
+  if (isLoggedIn() || publicPages.includes(getCurrentPage())) return;
+  window.location.replace("../../index.html");
+}
+
+/**
+ * Shows the initials of the logged in user in the header. A guest gets "G".
+ */
+function renderUserInitials() {
+  let element = document.getElementById("userInitials");
+  if (!element) return;
+  let name = sessionStorage.getItem("userName");
+  element.textContent = name ? getInitials(name) : "G";
+}
+
+/**
+ * Hides the app menu, help and profile, and lets the logos lead to the log in page.
+ * Used on the legal pages when nobody is logged in.
+ */
+function showLoggedOutLayout() {
+  document.body.classList.add("logged-out");
+  for (let logo of document.querySelectorAll(".header-logo, .sidebar-logo")) {
+    logo.href = "../../index.html";
+    logo.setAttribute("aria-label", "Go to log in");
+  }
 }
 
 /**
@@ -90,6 +131,7 @@ function logout() {
 }
 
 applySavedTheme();
+protectPage();
 document.addEventListener("click", closeUserMenuOnOutsideClick);
 
 /**
