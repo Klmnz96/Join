@@ -23,7 +23,8 @@
   gap: var(--space-l);
 }
 
-.contact-detail-page-heading h1 {
+/* #contact-title in contacts.css has a higher priority, so it is named here too */
+.contact-detail-page-heading #contact-title {
   font-size: 47px;
   line-height: 1.1;
 }
@@ -118,12 +119,25 @@
     margin-bottom: 24px;
   }
 
-  .contact-detail-page-heading h1 {
-    font-size: 32px;
+  /* Title, blue line and slogan below each other, so the back arrow keeps its place */
+  .contact-detail-page-heading {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-xs);
+  }
+
+  .contact-detail-page-heading #contact-title {
+    font-size: 36px;
+  }
+
+  .contact-detail-page-heading .seperator {
+    order: 1;
+    width: 90px;
+    height: 3px;
   }
 
   .contact-detail-page-heading p {
-    font-size: 14px;
+    font-size: 16px;
   }
 
   #contact-detail-page .contact-detail-profile {

@@ -38,7 +38,8 @@
         </div>
 
         <div class="overlay-add-contact-body">
-          <div class="overlay-add-contact-avatar">
+          <!-- Background shows the selected avatar color -->
+          <div id="addContactAvatar" class="overlay-add-contact-avatar">
             <img src="../../assets/icons/person.svg" alt="" />
           </div>
 
@@ -73,6 +74,15 @@
               />
               <img src="../../assets/icons/phone.svg" alt="" />
             </label>
+            <fieldset class="avatar-color-fieldset">
+              <legend>Avatar color</legend>
+              <!-- Color buttons are created in renderAvatarColorOptions() -->
+              <div
+                id="addContactColors"
+                class="avatar-color-options"
+                onchange="updateContactAvatarColor('add')"
+              ></div>
+            </fieldset>
             <div class="overlay-add-contact-buttons">
               <button type="submit" id="btn-submit-add-contact">
                 Create contact <img src="../../assets/icons/checkWhite.svg" alt="" />
@@ -137,6 +147,15 @@
               />
               <img src="../../assets/icons/phone.svg" alt="" />
             </label>
+            <fieldset class="avatar-color-fieldset">
+              <legend>Avatar color</legend>
+              <!-- Color buttons are created in renderAvatarColorOptions() -->
+              <div
+                id="editContactColors"
+                class="avatar-color-options"
+                onchange="updateContactAvatarColor('edit')"
+              ></div>
+            </fieldset>
             <div class="overlay-edit-contact-buttons">
               <button
                 type="button"

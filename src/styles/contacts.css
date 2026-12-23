@@ -105,7 +105,11 @@
 .overlay-edit-contact-close img {
   width: 32px;
   height: 32px;
-  filter: brightness(0) invert(1);
+}
+
+[data-theme="dark"] .overlay-add-contact-close img,
+[data-theme="dark"] .overlay-edit-contact-close img {
+  filter: invert(1);
 }
 
 .overlay-add-contact-avatar,
@@ -178,6 +182,54 @@
   height: 24px;
 }
 
+/* Color selection: round color buttons, the radio inputs stay invisible on top */
+.avatar-color-fieldset {
+  border: none;
+}
+
+.avatar-color-fieldset legend {
+  margin-bottom: var(--space-xs);
+  color: var(--color-text-muted);
+}
+
+.avatar-color-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.avatar-color-option {
+  position: relative;
+  display: flex;
+  cursor: pointer;
+}
+
+.avatar-color-option input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.avatar-color-option span {
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--color-surface);
+  border-radius: var(--radius-round);
+  box-shadow: 0 0 0 1px var(--color-border);
+}
+
+/* --color-text is black in light mode and white in dark mode */
+.avatar-color-option input:checked + span {
+  box-shadow: 0 0 0 2px var(--color-text);
+}
+
+.avatar-color-option input:focus-visible + span {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
 .overlay-add-contact-buttons,
 .overlay-edit-contact-buttons {
   display: flex;
@@ -229,6 +281,27 @@
   height: 24px;
 }
 
+/* Dark mode: the dialog is dark blue, so the buttons need other colors (like the board) */
+[data-theme="dark"] #btn-submit-add-contact,
+[data-theme="dark"] #btn-submit-edit-contact {
+  background-color: var(--color-background);
+}
+
+[data-theme="dark"] #btn-submit-add-contact:hover,
+[data-theme="dark"] #btn-submit-edit-contact:hover {
+  background-color: var(--color-accent);
+}
+
+[data-theme="dark"] #btn-cancel-edit-contact {
+  border-color: var(--color-text);
+  color: var(--color-text);
+}
+
+[data-theme="dark"] #btn-cancel-edit-contact:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
 /* Dark mode: dark icons in the white part become light */
 [data-theme="dark"] .overlay-add-contact-field img,
 [data-theme="dark"] .overlay-edit-contact-field img,
@@ -267,31 +340,68 @@
     z-index: 1;
     margin-top: calc(0px - var(--space-xl) - 60px);
   }
+
+  /* The close button now sits on the dark panel, so the icon is white */
+  .overlay-add-contact-close img,
+  .overlay-edit-contact-close img,
+  [data-theme="dark"] .overlay-add-contact-close img,
+  [data-theme="dark"] .overlay-edit-contact-close img {
+    filter: brightness(0) invert(1);
+  }
+
+  .overlay-add-contact-close:hover,
+  .overlay-edit-contact-close:hover {
+    background-color: var(--color-main-hover);
+  }
 }
 
 @media (max-width: 800px) {
-  .overlay-add-contact-container,
-  .overlay-edit-contact-container {
-    --mobile-overlay-header-height: 352px;
-  }
-
+  /* The header grows with its text; the bottom padding keeps the text above the avatar */
   .overlay-add-contact-header,
   .overlay-edit-contact-header {
-    height: var(--mobile-overlay-header-height);
+    padding-bottom: calc(60px + var(--space-m));
+  }
+
+  .overlay-add-contact-title,
+  .overlay-edit-contact-title {
+    font-size: 47px;
+  }
+
+  .overlay-add-contact-subtitle,
+  .overlay-edit-contact-subtitle {
+    font-size: 20px;
+  }
+}
+
+/* Very small phones (320px) */
+@media (max-width: 400px) {
+  .overlay-add-contact-header,
+  .overlay-edit-contact-header {
+    padding-right: var(--space-xl);
+    padding-left: var(--space-m);
+  }
+
+  .overlay-add-contact-title,
+  .overlay-edit-contact-title {
+    font-size: 36px;
   }
 
   .overlay-add-contact-body,
   .overlay-edit-contact-body {
-    padding-top: calc(60px + var(--space-l));
+    padding-right: var(--space-m);
+    padding-left: var(--space-m);
   }
 
-  .overlay-add-contact-avatar,
-  .overlay-edit-contact-avatar {
-    position: absolute;
-    top: var(--mobile-overlay-header-height);
-    left: 50%;
-    margin-top: 0;
-    transform: translate(-50%, -50%);
+  .overlay-add-contact-buttons,
+  .overlay-edit-contact-buttons {
+    flex-wrap: wrap;
+    gap: var(--space-s);
+  }
+
+  #btn-cancel-edit-contact,
+  #btn-submit-add-contact,
+  #btn-submit-edit-contact {
+    font-size: 18px;
   }
 }
 
@@ -341,10 +451,11 @@
   scrollbar-gutter: stable;
 }
 
-/* Mobile: header 80px + bottom menu 80px */
+/* Mobile: header 80px; the 80px for the bottom menu are already
+   the padding-bottom of main (layout.css), so they are not subtracted again */
 @media (max-width: 800px) {
   #contacts-page {
-    height: calc(100vh - 160px);
+    height: calc(100vh - 80px);
   }
 
   .contacts-list {
@@ -355,10 +466,6 @@
     display: none;
   }
 
-  #btn-new-contact {
-    width: calc(100% - 32px);
-  }
-
   .contact-group {
     padding: 0 16px;
   }
@@ -367,7 +474,7 @@
   display: flex; 
   justify-content: center;
   align-items: center; 
-  width: 352px;
+  width: min(352px, calc(100% - 32px));
   height: 56px;
   gap: 16px;
   margin-top: 16px;

@@ -83,6 +83,15 @@
               <input type="tel" id="editContactPhone" name="phone" placeholder="Phone" required />
               <img src="../../assets/icons/phone.svg" alt="" />
             </label>
+            <fieldset class="avatar-color-fieldset">
+              <legend>Avatar color</legend>
+              <!-- Color buttons are created in renderAvatarColorOptions() -->
+              <div
+                id="editContactColors"
+                class="avatar-color-options"
+                onchange="updateContactAvatarColor('edit')"
+              ></div>
+            </fieldset>
             <div class="overlay-edit-contact-buttons">
               <button type="button" id="btn-cancel-edit-contact" onclick="closeEditContactDialog()">
                 Cancel

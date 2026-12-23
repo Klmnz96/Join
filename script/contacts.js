@@ -345,11 +345,82 @@ function isContactFormValid(prefix) {
   return getContactForm(prefix + "ContactForm").reportValidity();
 }
 
-/** Wählt zufällig eine der 15 Avatar-Farben aus variables.css. */
-function getRandomAvatarColor() {
-  const number = Math.floor(Math.random() * 15) + 1;
+/** Namen der Avatar-Farben --avatar-1 bis --avatar-15 aus variables.css (für Screenreader). */
+const AVATAR_COLOR_NAMES = [
+  "Orange", "Pink", "Violet", "Purple", "Sky blue",
+  "Turquoise", "Salmon", "Apricot", "Magenta", "Gold",
+  "Blue", "Lime", "Yellow", "Red", "Amber",
+];
+
+/**
+ * Erstellt einmalig die Farbauswahl eines Kontaktdialogs.
+ * @param {string} prefix - Präfix der IDs ("add" oder "edit").
+ */
+function renderAvatarColorOptions(prefix) {
+  const container = document.getElementById(prefix + "ContactColors");
+  if (container.children.length) return;
   const styles = getComputedStyle(document.documentElement);
-  return styles.getPropertyValue("--avatar-" + number).trim();
+  AVATAR_COLOR_NAMES.forEach((name, index) => {
+    const color = styles.getPropertyValue("--avatar-" + (index + 1)).trim();
+    container.append(createAvatarColorOption(name, color));
+  });
+}
+
+/**
+ * Erstellt einen runden Farbknopf (Radiobutton) für die Farbauswahl.
+ * @param {string} name - Name der Farbe, z. B. "Orange".
+ * @param {string} color - Farbwert, z. B. "#ff7a00".
+ */
+function createAvatarColorOption(name, color) {
+  const option = document.createElement("label");
+  option.className = "avatar-color-option";
+  option.title = name;
+  const input = document.createElement("input");
+  input.type = "radio";
+  input.name = "color";
+  input.value = color;
+  input.setAttribute("aria-label", name);
+  const swatch = document.createElement("span");
+  swatch.style.backgroundColor = color;
+  option.append(input, swatch);
+  return option;
+}
+
+/** Gibt alle Farbknöpfe eines Kontaktdialogs zurück. */
+function getAvatarColorInputs(prefix) {
+  return /** @type {NodeListOf<HTMLInputElement>} */ (
+    document.querySelectorAll(`#${prefix}ContactColors input`)
+  );
+}
+
+/**
+ * Markiert eine Farbe in der Auswahl. Ohne passende Farbe wird keine markiert.
+ * @param {string} prefix - Präfix der IDs ("add" oder "edit").
+ * @param {string} color - Farbwert, z. B. "#ff7a00".
+ */
+function selectAvatarColor(prefix, color) {
+  getAvatarColorInputs(prefix).forEach((input) => {
+    input.checked = input.value.toLowerCase() === (color ?? "").toLowerCase();
+  });
+  updateContactAvatarColor(prefix);
+}
+
+/** Wählt eine zufällige Farbe vor, damit jeder neue Kontakt eine Farbe hat. */
+function selectRandomAvatarColor(prefix) {
+  const inputs = getAvatarColorInputs(prefix);
+  selectAvatarColor(prefix, inputs[Math.floor(Math.random() * inputs.length)].value);
+}
+
+/** Gibt die gewählte Avatar-Farbe zurück, z. B. "#ff7a00", oder "". */
+function getSelectedAvatarColor(prefix) {
+  const selected = [...getAvatarColorInputs(prefix)].find((input) => input.checked);
+  return selected?.value ?? "";
+}
+
+/** Zeigt die gewählte Farbe im Avatar des Kontaktdialogs. */
+function updateContactAvatarColor(prefix) {
+  const avatar = document.getElementById(prefix + "ContactAvatar");
+  avatar.style.backgroundColor = getAvatarColor(getSelectedAvatarColor(prefix));
 }
 
 /** Gibt ein Kontaktformular als typisiertes HTML-Formularelement zurück. */
@@ -369,9 +440,11 @@ function getContactInput(id) {
 
 /* ---------- Dialog "Add contact" ---------- */
 
-/** Öffnet den Dialog "Add contact" mit leerem Formular. */
+/** Öffnet den Dialog "Add contact" mit leerem Formular und zufälliger Farbe. */
 function openAddContactDialog() {
   getContactForm("addContactForm").reset();
+  renderAvatarColorOptions("add");
+  selectRandomAvatarColor("add");
   getContactDialog("overlay-add-contact").showModal();
 }
 
@@ -384,7 +457,7 @@ function closeAddContactDialog() {
 async function addContact(event) {
   event.preventDefault();
   if (!isContactFormValid("add")) return;
-  const contact = { ...getContactFormData("add"), color: getRandomAvatarColor() };
+  const contact = { ...getContactFormData("add"), color: getSelectedAvatarColor("add") };
   try {
     await postData("contacts", contact);
     closeAddContactDialog();
@@ -410,7 +483,8 @@ function openEditContactDialog(id) {
   getContactInput("editContactPhone").value = contact.phone ?? "";
   const avatar = document.getElementById("editContactAvatar");
   avatar.textContent = getInitials(contact.name);
-  avatar.style.backgroundColor = getAvatarColor(contact.color);
+  renderAvatarColorOptions("edit");
+  selectAvatarColor("edit", contact.color);
   getContactDialog("overlay-edit-contact").showModal();
 }
 
@@ -428,7 +502,8 @@ async function editContact(event) {
   if (!contact) return;
   const { id, ...oldData } = contact;
   try {
-    await putData("contacts/" + id, { ...oldData, ...getContactFormData("edit") });
+    const color = getSelectedAvatarColor("edit") || oldData.color;
+    await putData("contacts/" + id, { ...oldData, ...getContactFormData("edit"), color });
     closeEditContactDialog();
     await refreshContactView();
   } catch (error) {
