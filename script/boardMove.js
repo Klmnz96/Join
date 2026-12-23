@@ -58,16 +58,23 @@ async function moveTo(status) {
 
 /**
  * Gives a task a new status, updates the board and saves it in Firebase.
- * Used by drag and drop and by the move menu.
+ * Used by drag and drop and by the move menu. If saving fails, the task moves back.
  * @param {string} id - Firebase id of the task.
  * @param {string} status - Column id of the target column.
  */
 async function moveTask(id, status) {
   let task = tasks[id];
   if (!task || task.status === status) return;
+  let oldStatus = task.status;
   task.status = status;
   renderBoard();
-  await putData(`tasks/${id}/status`, status);
+  try {
+    await putData(`tasks/${id}/status`, status);
+  } catch (error) {
+    task.status = oldStatus;
+    renderBoard();
+    showErrorToast("Task could not be moved", error);
+  }
 }
 
 /**

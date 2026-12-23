@@ -318,48 +318,8 @@
   justify-content: space-between;
 }
 
-.avatar-group {
-  display: flex;
-}
-
-.avatar {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  width: 32px;
-  height: 32px;
-  font-size: var(--font-size-body);
-  color: var(--color-text-light);
-  border: 1px solid var(--color-surface);
-  border-radius: var(--radius-round);
-}
-
-.avatar-group .avatar + .avatar {
-  margin-left: -8px;
-}
-
 .task-prio {
   width: 20px;
-}
-
-/* Thin scrollbar in Join colors */
-.board-columns,
-.column-list {
-  scrollbar-width: thin;
-  scrollbar-color: var(--color-border) transparent;
-}
-
-/* Same look for Safari */
-.board-columns::-webkit-scrollbar,
-.column-list::-webkit-scrollbar {
-  height: 8px;
-}
-
-.board-columns:-webkit-scrollbar-thumb,
-.column-list::-webkit-scrollbar-thumb {
-  background-color: var(--color-border);
-  border-radius: 8px;
 }
 
 /* Tablet: columns can scroll sideways inside the board */

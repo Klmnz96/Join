@@ -43,13 +43,6 @@ function updateSelectedContact() {
   showContactDetails(isSelected ? selectedContactId : contactList[0].id);
 }
 
-/** Wandelt die Firebase-Daten in eine Liste um (ID wird Eigenschaft). */
-function toContactArray(data) {
-  return Object.entries(data ?? {})
-    .filter(([, value]) => value !== null)
-    .map(([id, value]) => ({ id, ...value }));
-}
-
 /** Sortiert die Kontakte alphabetisch nach Name. */
 function sortContactsByName(contacts) {
   return contacts.sort((a, b) =>
@@ -74,13 +67,6 @@ function groupByInitial(contacts) {
   return groups;
 }
 
-/** Bildet die Avatar-Initialen ("Benedikt Ziegler" ergibt "BZ"). */
-function getInitials(name = "") {
-  const parts = name.trim().split(/\s+/);
-  const last = parts.length > 1 ? parts.at(-1)[0] : "";
-  return ((parts[0]?.[0] ?? "") + last).toUpperCase();
-}
-
 /** Erstellt ein Element mit Text (sicher, ohne HTML). */
 function createTextElement(tag, text) {
   const element = document.createElement(tag);
@@ -92,13 +78,8 @@ function createTextElement(tag, text) {
 function createAvatar(contact) {
   const avatar = createTextElement("div", getInitials(contact.name));
   avatar.className = "contact-avatar";
-  avatar.style.backgroundColor = getFirebaseAvatarColor(contact.color);
+  avatar.style.backgroundColor = getAvatarColor(contact.color);
   return avatar;
-}
-
-/** Liefert die gespeicherte Firebase-Farbe oder eine neutrale Ersatzfarbe. */
-function getFirebaseAvatarColor(color) {
-  return /^#[0-9a-f]{6}$/i.test(color ?? "") ? color : "var(--color-border)";
 }
 
 /** Erstellt die Kontaktkarte mit Avatar, Name und E-Mail. */
@@ -280,11 +261,11 @@ function createContactData(contact) {
   data.innerHTML = `
     <div class="contact-detail-row">
       <strong>Email</strong>
-      <a href="mailto:${escapeAttribute(contact.email)}">${escapeHtml(contact.email)}</a>
+      <a href="mailto:${escapeHtml(contact.email)}">${escapeHtml(contact.email)}</a>
     </div>
     <div class="contact-detail-row">
       <strong>Phone</strong>
-      <a href="tel:${escapeAttribute(contact.phone)}">${escapeHtml(contact.phone)}</a>
+      <a href="tel:${escapeHtml(contact.phone)}">${escapeHtml(contact.phone)}</a>
     </div>
   `;
   return data;
@@ -294,18 +275,6 @@ function createContactData(contact) {
 function clearContactDetails() {
   const details = document.getElementById("contact-details-container");
   details.querySelectorAll(".contact-detail-content").forEach((element) => element.remove());
-}
-
-/** Maskiert Text für sichere HTML-Ausgabe. */
-function escapeHtml(value = "") {
-  const element = document.createElement("div");
-  element.textContent = value;
-  return element.innerHTML;
-}
-
-/** Maskiert Werte für HTML-Attribute. */
-function escapeAttribute(value = "") {
-  return escapeHtml(value).replaceAll('"', "&quot;");
 }
 
 /** Löscht einen Kontakt und aktualisiert Liste und Detailansicht. */
@@ -322,7 +291,7 @@ async function deleteContact(id) {
     }
     window.location.href = "contacts.html";
   } catch (error) {
-    console.error("Kontakt konnte nicht gelöscht werden:", error);
+    showErrorToast("Contact could not be deleted", error);
   }
 }
 
@@ -362,6 +331,27 @@ function getContactFormData(prefix) {
   };
 }
 
+/**
+ * Entfernt Leerzeichen am Rand und prüft das Formular danach erneut,
+ * damit Felder nur aus Leerzeichen als leer gelten.
+ * @param {string} prefix - Präfix der Feld-IDs (z. B. "add" oder "edit").
+ * @returns {boolean} True, wenn alle Felder gültig sind.
+ */
+function isContactFormValid(prefix) {
+  Object.entries(getContactFormData(prefix)).forEach(([field, value]) => {
+    const id = prefix + "Contact" + field[0].toUpperCase() + field.slice(1);
+    getContactInput(id).value = value;
+  });
+  return getContactForm(prefix + "ContactForm").reportValidity();
+}
+
+/** Wählt zufällig eine der 15 Avatar-Farben aus variables.css. */
+function getRandomAvatarColor() {
+  const number = Math.floor(Math.random() * 15) + 1;
+  const styles = getComputedStyle(document.documentElement);
+  return styles.getPropertyValue("--avatar-" + number).trim();
+}
+
 /** Gibt ein Kontaktformular als typisiertes HTML-Formularelement zurück. */
 function getContactForm(id) {
   return /** @type {HTMLFormElement} */ (document.getElementById(id));
@@ -393,12 +383,14 @@ function closeAddContactDialog() {
 /** Speichert den neuen Kontakt in Firebase und lädt die Liste neu. */
 async function addContact(event) {
   event.preventDefault();
+  if (!isContactFormValid("add")) return;
+  const contact = { ...getContactFormData("add"), color: getRandomAvatarColor() };
   try {
-    await postData("contacts", getContactFormData("add"));
+    await postData("contacts", contact);
     closeAddContactDialog();
     await renderContacts();
   } catch (error) {
-    console.error("Kontakt konnte nicht gespeichert werden:", error);
+    showErrorToast("Contact could not be saved", error);
   }
 }
 
@@ -418,7 +410,7 @@ function openEditContactDialog(id) {
   getContactInput("editContactPhone").value = contact.phone ?? "";
   const avatar = document.getElementById("editContactAvatar");
   avatar.textContent = getInitials(contact.name);
-  avatar.style.backgroundColor = getFirebaseAvatarColor(contact.color);
+  avatar.style.backgroundColor = getAvatarColor(contact.color);
   getContactDialog("overlay-edit-contact").showModal();
 }
 
@@ -431,6 +423,7 @@ function closeEditContactDialog() {
 /** Speichert die Änderungen am Kontakt und lädt die Liste neu. */
 async function editContact(event) {
   event.preventDefault();
+  if (!isContactFormValid("edit")) return;
   const contact = contactList.find((entry) => entry.id === editingContactId);
   if (!contact) return;
   const { id, ...oldData } = contact;
@@ -439,6 +432,6 @@ async function editContact(event) {
     closeEditContactDialog();
     await refreshContactView();
   } catch (error) {
-    console.error("Kontakt konnte nicht geändert werden:", error);
+    showErrorToast("Contact could not be saved", error);
   }
 }
