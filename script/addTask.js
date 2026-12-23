@@ -44,15 +44,16 @@ function resetState() {
 }
 
 /**
- * Loads all contacts from the database.
+ * Loads all contacts from the database. The form also works without them.
  * @returns {Promise<Array>} List of contacts with their ID.
  */
 async function loadContacts() {
-  let data = await loadData("contacts");
-  if (!data) return [];
-  return Object.entries(data)
-    .filter(([, contact]) => contact)
-    .map(([id, contact]) => ({ ...contact, id: id }));
+  try {
+    return toContactArray(await loadData("contacts"));
+  } catch (error) {
+    showErrorToast("Contacts could not be loaded", error);
+    return [];
+  }
 }
 
 /**
@@ -119,7 +120,7 @@ function getContactItemHtml(contact) {
   let selected = selectedContacts.includes(contact.id) ? "selected" : "";
   return `
     <li class="dropdown-item ${selected}" onclick="toggleContact('${contact.id}')">
-      <span class="avatar" style="background-color: ${contact.color}">${getInitials(contact.name)}</span>
+      ${getAvatarTemplate(contact)}
       ${escapeHtml(contact.name)}
     </li>`;
 }
@@ -142,20 +143,17 @@ function toggleContact(id) {
 function renderAssignedAvatars() {
   let box = document.getElementById("assignedAvatars");
   let chosen = addTaskContacts.filter((c) => selectedContacts.includes(c.id));
-  box.innerHTML = chosen
-    .map(
-      (c) =>
-        `<span class="avatar" style="background-color: ${c.color}">${getInitials(c.name)}</span>`,
-    )
-    .join("");
+  box.innerHTML = chosen.map((contact) => getAvatarTemplate(contact)).join("");
 }
 
 /**
  * Closes both dropdowns when the user clicks outside of them.
+ * composedPath() also knows entries that were rendered again during the click.
  * @param {MouseEvent} event - The click event.
  */
 function closeDropdownsOnOutsideClick(event) {
-  if (event.target.closest(".dropdown")) return;
+  let path = event.composedPath();
+  if (path.some((element) => element.classList?.contains("dropdown"))) return;
   document
     .querySelectorAll(".dropdown-list")
     .forEach((list) => (list.hidden = true));
@@ -205,10 +203,16 @@ async function createTask() {
   if (!validateTaskForm()) return;
   let button = document.getElementById("createTaskButton");
   button.disabled = true;
-  await saveTask(collectTask());
+  try {
+    await saveTask(collectTask());
+  } catch (error) {
+    showErrorToast("Task could not be saved", error);
+    return;
+  } finally {
+    button.disabled = false;
+  }
   showToast("Task added to board");
   clearTaskForm();
-  button.disabled = false;
   finishCreateTask();
 }
 
@@ -236,16 +240,4 @@ function clearTaskForm() {
   renderSubtasks();
   renderAssignedList();
   renderAssignedAvatars();
-}
-
-/**
- * Shows a short message at the bottom of the screen.
- * @param {string} text - Message text.
- */
-function showToast(text) {
-  let toast = document.createElement("div");
-  toast.className = "toast";
-  toast.textContent = text;
-  document.body.appendChild(toast);
-  setTimeout(() => toast.remove(), 2000);
 }

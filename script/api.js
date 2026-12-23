@@ -2,14 +2,25 @@ const BASE_URL =
   "https://join-534e0-default-rtdb.europe-west1.firebasedatabase.app/";
 
 /**
+ * Sends a request to Firebase. Throws an error if Firebase rejects it.
+ * @param {string} path - Path in the database, e.g. "tasks".
+ * @param {RequestInit} [options] - Options for fetch, e.g. the method.
+ * @returns {Promise<any>} The answer from the database.
+ */
+async function sendRequest(path, options) {
+  let response = await fetch(BASE_URL + path + ".json", options);
+  if (!response.ok) throw new Error("Firebase error " + response.status);
+  return await response.json();
+}
+
+/**
  * Loads data from the Firebase Realtime Database.
  * @param {string} path - Path in the database, e.g. "tasks" or "contacts".
  * @returns {Promise<Object|null>} The data as object, or null if the path is empty.
  */
 
 async function loadData(path = "") {
-  let response = await fetch(BASE_URL + path + ".json");
-  return await response.json();
+  return await sendRequest(path);
 }
 
 /**
@@ -20,12 +31,11 @@ async function loadData(path = "") {
  */
 
 async function postData(path, data) {
-  let response = await fetch(BASE_URL + path + ".json", {
+  return await sendRequest(path, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(data),
   });
-  return await response.json();
 }
 
 /**
@@ -36,12 +46,11 @@ async function postData(path, data) {
  * @returns {Promise<Object>} The saved data.
  */
 async function putData(path, data) {
-  let response = await fetch(BASE_URL + path + ".json", {
+  return await sendRequest(path, {
     method: "PUT",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(data),
   });
-  return await response.json();
 }
 
 /**
@@ -50,8 +59,7 @@ async function putData(path, data) {
  * @returns {Promise<null>} Firebase returns null after deleting.
  */
 async function deleteData(path) {
-  let response = await fetch(BASE_URL + path + ".json", {
+  return await sendRequest(path, {
     method: "DELETE",
   });
-  return await response.json();
 }

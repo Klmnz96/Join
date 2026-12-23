@@ -61,16 +61,6 @@ function getProgressTemplate(done, total, percent) {
 }
 
 /**
- * Returns the HTML for one contact avatar.
- * @param {string} initials - Initials of the contact, e.g. "AB".
- * @param {string} color - Background color, e.g. "#ff7a00".
- * @returns {string} HTML of the avatar.
- */
-function getAvatarTemplate(initials, color) {
-  return `<span class="avatar" style="background-color: ${escapeHtml(color)}; color: ${getTextColor(color)}">${escapeHtml(initials)}</span>`;
-}
-
-/**
  * Returns the HTML shown in an empty column.
  * @param {string} columnName - Visible name of the column, e.g. "To do".
  * @returns {string} HTML of the empty message.
@@ -124,14 +114,13 @@ function getTaskDetailTemplate(id, task, view) {
 
 /**
  * Returns the HTML for one assigned person in the detail overlay.
- * @param {string} initials - Initials of the contact, e.g. "AB".
  * @param {Object} contact - The contact data (name, color).
  * @returns {string} HTML of the list item.
  */
-function getDetailPersonTemplate(initials, contact) {
+function getDetailPersonTemplate(contact) {
   return `
     <li>
-      <span class="avatar avatar--large" style="background-color: ${escapeHtml(contact.color)}; color: ${getTextColor(contact.color)}">${escapeHtml(initials)}</span>${escapeHtml(contact.name)}
+      ${getAvatarTemplate(contact, "avatar--large")}${escapeHtml(contact.name)}
     </li>
   `;
 }

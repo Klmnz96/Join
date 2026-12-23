@@ -19,8 +19,12 @@ let searchTerm = "";
  * Loads tasks and contacts from Firebase and renders the board.
  */
 async function initBoard() {
-  tasks = (await loadData("tasks")) || {};
-  contacts = (await loadData("contacts")) || {};
+  try {
+    tasks = (await loadData("tasks")) || {};
+    contacts = (await loadData("contacts")) || {};
+  } catch (error) {
+    showErrorToast("Board could not be loaded", error);
+  }
   renderBoard();
 }
 
@@ -137,7 +141,7 @@ function getAssignedContacts(assignedTo) {
 function getAvatarsHtml(assignedTo) {
   let html = "";
   for (let contact of getAssignedContacts(assignedTo)) {
-    html += getAvatarTemplate(getInitials(contact.name), contact.color);
+    html += getAvatarTemplate(contact);
   }
   return html;
 }

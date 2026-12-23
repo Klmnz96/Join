@@ -351,3 +351,25 @@
     padding: 0 var(--space-s);
   }
 }
+
+/* Contact avatars (board, add task) */
+.avatar-group {
+  display: flex;
+}
+
+.avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  font-size: var(--font-size-body);
+  color: var(--color-text-light);
+  border: 1px solid var(--color-surface);
+  border-radius: var(--radius-round);
+}
+
+.avatar-group .avatar + .avatar {
+  margin-left: -8px;
+}

@@ -110,6 +110,7 @@ function handleSubtaskEditKey(event, index) {
     saveSubtaskEdit(index);
   }
   if (event.key === "Escape") {
+    event.preventDefault(); // Otherwise Escape also closes the board dialog
     editingSubtask = -1;
     renderSubtasks();
   }

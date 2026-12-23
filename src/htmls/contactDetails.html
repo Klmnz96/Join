@@ -14,6 +14,7 @@
     <link rel="stylesheet" href="../styles/standard.css" />
     <link rel="stylesheet" href="../styles/layout.css" />
     <link rel="stylesheet" href="../styles/contacts.css" />
+    <link rel="stylesheet" href="../styles/toast.css" />
     <link rel="stylesheet" href="../styles/contactDetails.css" />
     <script src="../../script/api.js"></script>
     <script src="../../script/script.js"></script>
@@ -64,17 +65,10 @@
         <div class="overlay-edit-contact-header">
           <img src="../../assets/img/logoWhite.svg" alt="Join Logo" />
           <h2 class="overlay-edit-contact-title">Edit contact</h2>
+          <p class="overlay-edit-contact-subtitle">Tasks are better with a team!</p>
           <div class="overlay-edit-contact-line"></div>
         </div>
         <div class="overlay-edit-contact-body">
-          <button
-            type="button"
-            class="overlay-edit-contact-close"
-            aria-label="Close dialog"
-            onclick="closeEditContactDialog()"
-          >
-            <img src="../../assets/icons/close.svg" alt="" />
-          </button>
           <div id="editContactAvatar" class="overlay-edit-contact-avatar"></div>
           <form id="editContactForm" onsubmit="editContact(event)">
             <label class="overlay-edit-contact-field">
@@ -89,6 +83,15 @@
               <input type="tel" id="editContactPhone" name="phone" placeholder="Phone" required />
               <img src="../../assets/icons/phone.svg" alt="" />
             </label>
+            <fieldset class="avatar-color-fieldset">
+              <legend>Avatar color</legend>
+              <!-- Color buttons are created in renderAvatarColorOptions() -->
+              <div
+                id="editContactColors"
+                class="avatar-color-options"
+                onchange="updateContactAvatarColor('edit')"
+              ></div>
+            </fieldset>
             <div class="overlay-edit-contact-buttons">
               <button type="button" id="btn-cancel-edit-contact" onclick="closeEditContactDialog()">
                 Cancel
@@ -99,6 +102,14 @@
             </div>
           </form>
         </div>
+        <button
+          type="button"
+          class="overlay-edit-contact-close"
+          aria-label="Close dialog"
+          onclick="closeEditContactDialog()"
+        >
+          <img src="../../assets/icons/close.svg" alt="" />
+        </button>
       </div>
     </dialog>
   </body>

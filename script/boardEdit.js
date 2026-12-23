@@ -60,7 +60,14 @@ async function saveEditedTask(id) {
   if (!validateTaskForm()) return;
   let button = document.getElementById("createTaskButton");
   button.disabled = true;
-  await putData("tasks/" + id, collectTask());
+  try {
+    await putData("tasks/" + id, collectTask());
+  } catch (error) {
+    showErrorToast("Task could not be saved", error);
+    return;
+  } finally {
+    button.disabled = false;
+  }
   closeAddTaskDialog();
   await initBoard();
   openTaskDetail(id);

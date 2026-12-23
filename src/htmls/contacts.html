@@ -14,6 +14,7 @@
     <link rel="stylesheet" href="../styles/standard.css" />
     <link rel="stylesheet" href="../styles/layout.css" />
     <link rel="stylesheet" href="../styles/contacts.css" />
+    <link rel="stylesheet" href="../styles/toast.css" />
     <script src="../../script/api.js"></script>
     <script src="../../script/script.js"></script>
     <script src="../../script/contacts.js"></script>
@@ -37,16 +38,8 @@
         </div>
 
         <div class="overlay-add-contact-body">
-          <button
-            type="button"
-            id="btn-close-overlay-add-contact"
-            class="overlay-add-contact-close"
-            onclick="closeAddContactDialog()"
-          >
-            <img src="../../assets/icons/close.svg" alt="close overlay" />
-          </button>
-
-          <div class="overlay-add-contact-avatar">
+          <!-- Background shows the selected avatar color -->
+          <div id="addContactAvatar" class="overlay-add-contact-avatar">
             <img src="../../assets/icons/person.svg" alt="" />
           </div>
 
@@ -81,20 +74,31 @@
               />
               <img src="../../assets/icons/phone.svg" alt="" />
             </label>
+            <fieldset class="avatar-color-fieldset">
+              <legend>Avatar color</legend>
+              <!-- Color buttons are created in renderAvatarColorOptions() -->
+              <div
+                id="addContactColors"
+                class="avatar-color-options"
+                onchange="updateContactAvatarColor('add')"
+              ></div>
+            </fieldset>
             <div class="overlay-add-contact-buttons">
-              <button
-                type="button"
-                id="btn-cancel-add-contact"
-                onclick="closeAddContactDialog()"
-              >
-                Cancel <img src="../../assets/icons/close.svg" alt="" />
-              </button>
               <button type="submit" id="btn-submit-add-contact">
                 Create contact <img src="../../assets/icons/checkWhite.svg" alt="" />
               </button>
             </div>
           </form>
         </div>
+        <button
+          type="button"
+          id="btn-close-overlay-add-contact"
+          class="overlay-add-contact-close"
+          onclick="closeAddContactDialog()"
+          aria-label="Close dialog"
+        >
+          <img src="../../assets/icons/close.svg" alt="" />
+        </button>
       </div>
     </dialog>
 
@@ -104,19 +108,11 @@
         <div class="overlay-edit-contact-header">
           <img src="../../assets/img/logoWhite.svg" alt="Join Logo" />
           <h2 class="overlay-edit-contact-title">Edit contact</h2>
+          <p class="overlay-edit-contact-subtitle">Tasks are better with a team!</p>
           <div class="overlay-edit-contact-line"></div>
         </div>
 
         <div class="overlay-edit-contact-body">
-          <button
-            type="button"
-            id="btn-close-overlay-edit-contact"
-            class="overlay-edit-contact-close"
-            onclick="closeEditContactDialog()"
-          >
-            <img src="../../assets/icons/close.svg" alt="close overlay" />
-          </button>
-
           <!-- Initials and color are set in openEditContactDialog() -->
           <div id="editContactAvatar" class="overlay-edit-contact-avatar"></div>
 
@@ -151,6 +147,15 @@
               />
               <img src="../../assets/icons/phone.svg" alt="" />
             </label>
+            <fieldset class="avatar-color-fieldset">
+              <legend>Avatar color</legend>
+              <!-- Color buttons are created in renderAvatarColorOptions() -->
+              <div
+                id="editContactColors"
+                class="avatar-color-options"
+                onchange="updateContactAvatarColor('edit')"
+              ></div>
+            </fieldset>
             <div class="overlay-edit-contact-buttons">
               <button
                 type="button"
@@ -165,6 +170,15 @@
             </div>
           </form>
         </div>
+        <button
+          type="button"
+          id="btn-close-overlay-edit-contact"
+          class="overlay-edit-contact-close"
+          onclick="closeEditContactDialog()"
+          aria-label="Close dialog"
+        >
+          <img src="../../assets/icons/close.svg" alt="" />
+        </button>
       </div>
     </dialog>
 

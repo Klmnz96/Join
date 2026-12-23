@@ -47,7 +47,7 @@ function handleCardKeydown(event, id) {
 function getTaskDetailHtml(id, task) {
   let view = {
     labelClass: getLabelClass(task.category),
-    dueDate: formatDate(task.dueDate),
+    dueDate: task.dueDate ? formatDate(task.dueDate) : "No due date",
     prioLabel: PRIO_LABELS[task.prio] || PRIO_LABELS.medium,
     prioIcon: PRIO_ICONS[task.prio] || PRIO_ICONS.medium,
     peopleHtml: getDetailPeopleHtml(task.assignedTo),
@@ -74,7 +74,7 @@ function formatDate(dateString) {
 function getDetailPeopleHtml(assignedTo) {
   let html = "";
   for (let contact of getAssignedContacts(assignedTo)) {
-    html += getDetailPersonTemplate(getInitials(contact.name), contact);
+    html += getDetailPersonTemplate(contact);
   }
   return html || getDetailEmptyTemplate("No one assigned");
 }
@@ -96,13 +96,20 @@ function getDetailSubtasksHtml(taskId, subtasks) {
 
 /**
  * Checks or unchecks a subtask, saves it in Firebase and updates the board.
+ * If saving fails, the checkbox goes back to its old state.
  * @param {string} taskId - Firebase id of the task.
  * @param {string} subtaskId - Id of the subtask.
  */
 async function toggleSubtask(taskId, subtaskId) {
   let subtask = tasks[taskId].subtasks[subtaskId];
   subtask.done = !subtask.done;
-  await putData(`tasks/${taskId}/subtasks/${subtaskId}/done`, subtask.done);
+  try {
+    await putData(`tasks/${taskId}/subtasks/${subtaskId}/done`, subtask.done);
+  } catch (error) {
+    subtask.done = !subtask.done;
+    document.getElementById("taskDialog").innerHTML = getTaskDetailHtml(taskId, tasks[taskId]);
+    showErrorToast("Subtask could not be saved", error);
+  }
   renderBoard();
 }
 
@@ -137,7 +144,12 @@ async function confirmDelete() {
  * @param {string} id - Firebase id of the task.
  */
 async function deleteTask(id) {
-  await deleteData("tasks/" + id);
+  try {
+    await deleteData("tasks/" + id);
+  } catch (error) {
+    showErrorToast("Task could not be deleted", error);
+    return;
+  }
   delete tasks[id];
   closeTaskDetail();
   renderBoard();

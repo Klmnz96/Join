@@ -152,12 +152,12 @@ function escapeHtml(text) {
 /**
  * Returns the initials of a name, e.g. "Anna Becker" -> "AB".
  * @param {string} name - Full name of the contact.
- * @returns {string} One or two capital letters.
+ * @returns {string} One or two capital letters, or "" without a name.
  */
 function getInitials(name) {
-  let parts = name.trim().split(" ");
-  let first = parts[0][0];
-  let last = parts.length > 1 ? parts[parts.length - 1][0] : "";
+  let parts = (name ?? "").trim().split(/\s+/);
+  let first = parts[0].charAt(0);
+  let last = parts.length > 1 ? parts[parts.length - 1].charAt(0) : "";
   return (first + last).toUpperCase();
 }
 
@@ -183,6 +183,63 @@ function getTextColor(color) {
   let blue = getLinearChannel(color.slice(5, 7));
   let luminance = 0.2126 * red + 0.7152 * green + 0.0722 * blue;
   return luminance > 0.179 ? "#000000" : "#ffffff";
+}
+
+/**
+ * Returns the saved contact color, or a neutral color if it is missing or invalid.
+ * @param {string} color - Saved color, e.g. "#ff7a00".
+ * @returns {string} Safe CSS color.
+ */
+function getAvatarColor(color) {
+  return /^#[0-9a-f]{6}$/i.test(color) ? color : "var(--color-border)";
+}
+
+/**
+ * Returns the HTML for one contact avatar.
+ * @param {Object} contact - The contact data (name, color).
+ * @param {string} extraClass - Additional CSS class, e.g. "avatar--large".
+ * @returns {string} HTML of the avatar.
+ */
+function getAvatarTemplate(contact, extraClass = "") {
+  let style = `background-color: ${getAvatarColor(contact.color)}; color: ${getTextColor(contact.color)}`;
+  return `<span class="avatar ${extraClass}" style="${style}">${escapeHtml(getInitials(contact.name))}</span>`;
+}
+
+/**
+ * Turns the contacts from Firebase into a list. The id becomes a property.
+ * @param {Object|null} data - Contacts from the database.
+ * @returns {Object[]} List of contacts with their id.
+ */
+function toContactArray(data) {
+  return Object.entries(data ?? {})
+    .filter(([, contact]) => contact)
+    .map(([id, contact]) => ({ ...contact, id: id }));
+}
+
+/**
+ * Shows a short message in the middle of the screen.
+ * @param {string} text - Message text.
+ * @param {HTMLElement} parent - Element that receives the message.
+ */
+function showToast(text, parent = document.body) {
+  let toast = document.createElement("div");
+  toast.className = "toast";
+  toast.setAttribute("role", "status");
+  toast.textContent = text;
+  parent.appendChild(toast);
+  setTimeout(() => toast.remove(), 2000);
+}
+
+/**
+ * Logs an error and shows a message. An open dialog covers the page,
+ * so the message is placed inside the dialog.
+ * @param {string} text - Message text.
+ * @param {Error} error - The caught error.
+ */
+function showErrorToast(text, error) {
+  console.error(text, error);
+  let dialogs = document.querySelectorAll("dialog[open]");
+  showToast(text, dialogs[dialogs.length - 1] || document.body);
 }
 
 /**
