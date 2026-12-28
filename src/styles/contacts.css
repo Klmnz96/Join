@@ -521,7 +521,7 @@
   margin-bottom: var(--space-xl);
 }
 
-.contact-details-header .seperator {
+.contact-details-header .separator {
   flex-shrink: 0;
   width: 3px;
   height: 59px;
