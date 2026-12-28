@@ -228,7 +228,7 @@ function createContactActions(id) {
   actions.className = "contact-detail-actions";
   actions.append(
     createContactAction("Edit", "edit.svg", () => openEditContactDialog(id)),
-    createContactAction("Delete", "delete.svg", () => deleteContact(id))
+    createContactAction("Delete", "delete.svg", () => openDeleteContactConfirm(id))
   );
   return actions;
 }
@@ -275,6 +275,34 @@ function createContactData(contact) {
 function clearContactDetails() {
   const details = document.getElementById("contact-details-container");
   details.querySelectorAll(".contact-detail-content").forEach((element) => element.remove());
+}
+
+/** ID des Kontakts, der nach der Rückfrage gelöscht werden soll. */
+let contactToDeleteId = null;
+
+/**
+ * Öffnet die Rückfrage, bevor ein Kontakt gelöscht wird.
+ * @param {string} id - ID des Kontakts aus Firebase.
+ */
+function openDeleteContactConfirm(id) {
+  closeContactActions();
+  const contact = contactList.find((entry) => entry.id === id);
+  if (!contact) return;
+  contactToDeleteId = id;
+  document.getElementById("deleteContactText").textContent =
+    `"${contact.name}" will be deleted for the whole team.`;
+  getContactDialog("deleteContactDialog").showModal();
+}
+
+/** Schließt die Rückfrage, ohne etwas zu löschen. */
+function closeDeleteContactConfirm() {
+  getContactDialog("deleteContactDialog").close();
+}
+
+/** Löscht den Kontakt, den der Nutzer in der Rückfrage bestätigt hat. */
+async function confirmDeleteContact() {
+  closeDeleteContactConfirm();
+  await deleteContact(contactToDeleteId);
 }
 
 /** Löscht einen Kontakt und aktualisiert Liste und Detailansicht. */
