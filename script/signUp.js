@@ -1,6 +1,7 @@
 const pageFadeDuration = 200;
 const signUpSuccessDuration = 1500;
 const minPasswordLength = 8;
+const avatarColorCount = 15;
 const nameRegex = /^[A-Za-zÀ-ÖØ-öø-ÿ]+([ '-][A-Za-zÀ-ÖØ-öø-ÿ]+)*$/;
 const signUpInputIds = ["name", "email", "password", "confirmPassword", "acceptPrivacyPolicy"];
 
@@ -63,8 +64,31 @@ async function registerUser(values) {
     showInputError("email", "This email is already registered");
     return false;
   }
+  await addUserAsContact(values);
   await postData("users", { name: values.name, email: values.email, password: values.password });
   return true;
+}
+
+/**
+ * Adds the new user to the contacts.
+ * Runs before the user is saved: if saving fails, a new try does not create a second contact.
+ * @param {{name: string, email: string}} values - The checked form values.
+ * @returns {Promise<void>}
+ */
+async function addUserAsContact(values) {
+  let contacts = Object.values((await loadData("contacts")) || {});
+  let exists = contacts.some((contact) => contact && (contact.email || "").toLowerCase() === values.email);
+  if (exists) return;
+  await postData("contacts", { name: values.name, email: values.email, phone: "", color: getRandomAvatarColor() });
+}
+
+/**
+ * Picks one of the avatar colors --avatar-1 to --avatar-15 from variables.css.
+ * @returns {string} The color, e.g. "#ff7a00".
+ */
+function getRandomAvatarColor() {
+  let number = Math.floor(Math.random() * avatarColorCount) + 1;
+  return getComputedStyle(document.documentElement).getPropertyValue(`--avatar-${number}`).trim();
 }
 
 /**
