@@ -14,11 +14,14 @@
     <link rel="stylesheet" href="../styles/standard.css" />
     <link rel="stylesheet" href="../styles/layout.css" />
     <link rel="stylesheet" href="../styles/contacts.css" />
+    <link rel="stylesheet" href="../styles/contactDialog.css" />
     <link rel="stylesheet" href="../styles/boardDialog.css" />
     <link rel="stylesheet" href="../styles/toast.css" />
     <script src="../../script/api.js"></script>
     <script src="../../script/script.js"></script>
     <script src="../../script/contacts.js"></script>
+    <script src="../../script/contactDialog.js"></script>
+    <script src="../../script/contactDetails.js"></script>
   </head>
   <body class="app" onload="initLayout(); renderContacts()">
     <!-- Sidebar and header come from the shared templates (built by the team) -->
@@ -44,37 +47,44 @@
             <img src="../../assets/icons/person.svg" alt="" />
           </div>
 
-          <form id="addContactForm" onsubmit="addContact(event)">
+          <form id="addContactForm" novalidate onsubmit="addContact(event)">
             <label class="overlay-add-contact-field">
               <input
                 type="text"
                 id="addContactName"
+                autocomplete="name"
+                oninput="clearContactError('addContactName')"
                 name="name"
                 placeholder="Name"
-                required
               />
               <img src="../../assets/icons/person.svg" alt="" />
             </label>
+            <p id="addContactNameError" class="contact-error" aria-live="polite"></p>
             <label class="overlay-add-contact-field">
               <input
-                type="email"
+                type="text"
+                inputmode="email"
                 id="addContactEmail"
+                autocomplete="email"
+                oninput="clearContactError('addContactEmail')"
                 name="email"
                 placeholder="Email"
-                required
               />
               <img src="../../assets/icons/mail.svg" alt="" />
             </label>
+            <p id="addContactEmailError" class="contact-error" aria-live="polite"></p>
             <label class="overlay-add-contact-field">
               <input
                 type="tel"
                 id="addContactPhone"
+                autocomplete="tel"
+                oninput="clearContactError('addContactPhone')"
                 name="phone"
                 placeholder="Phone"
-                required
               />
               <img src="../../assets/icons/phone.svg" alt="" />
             </label>
+            <p id="addContactPhoneError" class="contact-error" aria-live="polite"></p>
             <fieldset class="avatar-color-fieldset">
               <legend>Avatar color</legend>
               <!-- Color buttons are created in renderAvatarColorOptions() -->
@@ -117,37 +127,44 @@
           <!-- Initials and color are set in openEditContactDialog() -->
           <div id="editContactAvatar" class="overlay-edit-contact-avatar"></div>
 
-          <form id="editContactForm" onsubmit="editContact(event)">
+          <form id="editContactForm" novalidate onsubmit="editContact(event)">
             <label class="overlay-edit-contact-field">
               <input
                 type="text"
                 id="editContactName"
+                autocomplete="name"
+                oninput="clearContactError('editContactName')"
                 name="name"
                 placeholder="Name"
-                required
               />
               <img src="../../assets/icons/person.svg" alt="" />
             </label>
+            <p id="editContactNameError" class="contact-error" aria-live="polite"></p>
             <label class="overlay-edit-contact-field">
               <input
-                type="email"
+                type="text"
+                inputmode="email"
                 id="editContactEmail"
+                autocomplete="email"
+                oninput="clearContactError('editContactEmail')"
                 name="email"
                 placeholder="Email"
-                required
               />
               <img src="../../assets/icons/mail.svg" alt="" />
             </label>
+            <p id="editContactEmailError" class="contact-error" aria-live="polite"></p>
             <label class="overlay-edit-contact-field">
               <input
                 type="tel"
                 id="editContactPhone"
+                autocomplete="tel"
+                oninput="clearContactError('editContactPhone')"
                 name="phone"
                 placeholder="Phone"
-                required
               />
               <img src="../../assets/icons/phone.svg" alt="" />
             </label>
+            <p id="editContactPhoneError" class="contact-error" aria-live="polite"></p>
             <fieldset class="avatar-color-fieldset">
               <legend>Avatar color</legend>
               <!-- Color buttons are created in renderAvatarColorOptions() -->
@@ -190,7 +207,7 @@
             <img
               id="icon-new-contact"
               src="../../assets/icons/person_add.svg"
-              alt="new contact"
+              alt=""
             />
           </button>
           <div id="contacts-list-contact"></div>
