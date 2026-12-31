@@ -51,7 +51,7 @@ async function loadContacts() {
   try {
     return toContactArray(await loadData("contacts"));
   } catch (error) {
-    showErrorToast("Contacts could not be loaded", error);
+    showErrorToast("Contacts could not be loaded");
     return [];
   }
 }
@@ -206,7 +206,7 @@ async function createTask() {
   try {
     await saveTask(collectTask());
   } catch (error) {
-    showErrorToast("Task could not be saved", error);
+    showErrorToast("Task could not be saved");
     return;
   } finally {
     button.disabled = false;

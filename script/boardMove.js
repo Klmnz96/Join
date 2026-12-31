@@ -73,7 +73,7 @@ async function moveTask(id, status) {
   } catch (error) {
     task.status = oldStatus;
     renderBoard();
-    showErrorToast("Task could not be moved", error);
+    showErrorToast("Task could not be moved");
   }
 }
 

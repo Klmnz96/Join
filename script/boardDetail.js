@@ -108,7 +108,7 @@ async function toggleSubtask(taskId, subtaskId) {
   } catch (error) {
     subtask.done = !subtask.done;
     document.getElementById("taskDialog").innerHTML = getTaskDetailHtml(taskId, tasks[taskId]);
-    showErrorToast("Subtask could not be saved", error);
+    showErrorToast("Subtask could not be saved");
   }
   renderBoard();
 }
@@ -147,7 +147,7 @@ async function deleteTask(id) {
   try {
     await deleteData("tasks/" + id);
   } catch (error) {
-    showErrorToast("Task could not be deleted", error);
+    showErrorToast("Task could not be deleted");
     return;
   }
   delete tasks[id];

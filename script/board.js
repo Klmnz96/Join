@@ -23,7 +23,7 @@ async function initBoard() {
     tasks = (await loadData("tasks")) || {};
     contacts = (await loadData("contacts")) || {};
   } catch (error) {
-    showErrorToast("Board could not be loaded", error);
+    showErrorToast("Board could not be loaded");
   }
   renderBoard();
 }

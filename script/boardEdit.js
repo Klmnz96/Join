@@ -63,7 +63,7 @@ async function saveEditedTask(id) {
   try {
     await putData("tasks/" + id, collectTask());
   } catch (error) {
-    showErrorToast("Task could not be saved", error);
+    showErrorToast("Task could not be saved");
     return;
   } finally {
     button.disabled = false;
