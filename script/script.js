@@ -1,6 +1,16 @@
 /** Pages that can be opened without logging in. "" is the start page (index.html). */
 const publicPages = ["", "index", "signUpPage", "legalNotice", "privacyPolicy"];
 
+/**
+ * Email check for all forms: one @, no spaces, no empty or double dots in the domain,
+ * and an ending with at least 2 letters (e.g. ".de").
+ */
+const emailRegex = /^[^\s@]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/;
+
+/**
+ * Loads header and sidebar, marks the active menu link and shows the user initials.
+ * Without login, only the legal pages are reachable and get a reduced layout.
+ */
 async function initLayout() {
   await includeHTML();
   setActiveLink();
@@ -135,6 +145,15 @@ protectPage();
 document.addEventListener("click", closeUserMenuOnOutsideClick);
 
 /**
+ * Checks that the email has a valid format. Trim the value before calling this.
+ * @param {string} email - The entered email.
+ * @returns {boolean} True if the format is valid.
+ */
+function isEmailValid(email) {
+  return emailRegex.test(email);
+}
+
+/**
  * Escapes special HTML characters, so text from the database is shown as text
  * and never runs as HTML or JavaScript (protection against XSS).
  * @param {string} text - Text from the database.
@@ -231,13 +250,11 @@ function showToast(text, parent = document.body) {
 }
 
 /**
- * Logs an error and shows a message. An open dialog covers the page,
+ * Shows an error message. An open dialog covers the page,
  * so the message is placed inside the dialog.
  * @param {string} text - Message text.
- * @param {Error} error - The caught error.
  */
-function showErrorToast(text, error) {
-  console.error(text, error);
+function showErrorToast(text) {
   let dialogs = document.querySelectorAll("dialog[open]");
   showToast(text, dialogs[dialogs.length - 1] || document.body);
 }

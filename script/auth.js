@@ -1,16 +1,6 @@
 /* Shared functions for the log in and the sign up page. */
 
-const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const connectionErrorText = "Something went wrong. Please check your internet connection and try again.";
-
-/**
- * Checks that the email has a valid format.
- * @param {string} email - The entered email.
- * @returns {boolean} True if the format is valid.
- */
-function isEmailValid(email) {
-  return emailRegex.test(email);
-}
 
 /**
  * Loads the user with the given email from the database.
