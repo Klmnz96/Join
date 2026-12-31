@@ -207,8 +207,8 @@
   width: 24px;
   height: 24px;
   transition:
-    transform 300ms ease-in-out,
-    opacity 300ms ease-in-out;
+    transform var(--transition-fast),
+    opacity var(--transition-fast);
 }
 
 .theme-icon-sun,
