@@ -128,3 +128,23 @@ body.page_fade_out {
     scroll-behavior: auto !important;
   }
 }
+
+/* Phones in landscape: Join is built for portrait, so we ask the user to turn the phone.
+   Pure CSS, so it works on every page without extra HTML. */
+@media (orientation: landscape) and (max-height: 500px) and (hover: none) {
+  body::after {
+    content: "Please turn your device to portrait mode to use Join.";
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-m);
+    background-color: var(--color-main);
+    color: var(--color-text-light);
+    font-size: var(--font-size-input);
+    font-weight: var(--font-weight-bold);
+    text-align: center;
+  }
+}
