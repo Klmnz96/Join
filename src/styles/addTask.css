@@ -78,7 +78,7 @@
 
 .field-error {
   min-height: 1em;
-  font-size: 14px;
+  font-size: var(--font-size-body);
   color: var(--color-error);
 }
 

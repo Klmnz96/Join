@@ -167,7 +167,7 @@
 
   #contact-detail-page .contact-detail-row {
     gap: var(--space-xs);
-    font-size: 14px;
+    font-size: var(--font-size-body);
   }
 
   .contact-detail-action-menu {

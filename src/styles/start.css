@@ -165,8 +165,8 @@ body {
   margin-top: 4px;
   padding-left: 16px;
   color: var(--color-error);
-  font-size: 14px;
-  line-height: 18px;
+  font-size: var(--font-size-body);
+  line-height: 20px;
 }
 
 .log_in_lock_icon {
@@ -375,5 +375,10 @@ body {
 
   .card_title {
     font-size: 47px;
+  }
+
+  /* Less space between moon, text and Sign Up, so the row fits at 320px */
+  .header_start_content {
+    gap: var(--space-s);
   }
 }
